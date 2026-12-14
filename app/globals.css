@@ -6590,6 +6590,564 @@ html.light .video-wrapper-glass {
   }
 }
 
+/* ========================================================
+   COLLABORATION WHITE SECTION (ORGANIC LEAF INTEGRATION)
+   ======================================================== */
+.collab-poster-section {
+  position: relative;
+  background: radial-gradient(ellipse 85% 65% at 50% 48%, #f8fcff 0%, #ffffff 68%);
+  color: #0a1930;
+  padding: 84px 0 92px;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.collab-corner-wave {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.collab-corner-wave-tl {
+  top: 0;
+  left: 0;
+  width: min(360px, 42vw);
+  height: auto;
+}
+
+.collab-corner-wave-br {
+  bottom: 0;
+  right: 0;
+  width: min(380px, 45vw);
+  height: auto;
+}
+
+.collab-poster-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Header */
+.collab-poster-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 38px;
+}
+
+.collab-poster-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.collab-poster-eyebrow-line {
+  width: 96px;
+  height: 1.5px;
+  border-radius: 999px;
+}
+
+.collab-line-cyan {
+  background: linear-gradient(90deg, transparent 0%, rgba(14, 165, 233, 0.55) 100%);
+}
+
+.collab-line-green {
+  background: linear-gradient(90deg, rgba(132, 204, 22, 0.6) 0%, transparent 100%);
+}
+
+.collab-poster-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b1d36;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(90deg, #00a6fb 0%, #10b981 55%, #84cc16 100%) border-box;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.1);
+}
+
+.collab-eyebrow-icon {
+  color: #0b2545;
+}
+
+.collab-poster-title {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #0a1b33;
+}
+
+.collab-title-blue {
+  background: linear-gradient(90deg, #0088e8 0%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.collab-title-green {
+  background: linear-gradient(90deg, #16a34a 0%, #65a30d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.collab-poster-subtitle {
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #334155;
+  font-weight: 500;
+}
+
+/* 3-Column Poster Stage */
+.collab-poster-stage {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 680px) 205px;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.collab-side-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.collab-side-left {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.collab-side-right {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.collab-side-heading {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #0a1b33;
+}
+
+.collab-word-grow {
+  background: linear-gradient(90deg, #0095ff 0%, #22c55e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.collab-word-next {
+  background: linear-gradient(90deg, #16a34a 0%, #65a30d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.collab-side-rule {
+  width: 84px;
+  height: 2.5px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.collab-rule-left {
+  background: linear-gradient(90deg, #00a6fb 0%, #65a30d 75%, transparent 100%);
+}
+
+.collab-rule-right {
+  background: linear-gradient(90deg, #0284c7 0%, #22c55e 75%, transparent 100%);
+}
+
+.collab-side-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #334155;
+  font-weight: 500;
+}
+
+/* Central 6-Petal Rosette Constellation */
+.collab-leaf-constellation {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.collab-rosette-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 700 / 410;
+}
+
+.collab-rosette-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.collab-orbit-dashed {
+  transform-origin: 350px 196px;
+  animation: collabOrbitSlow 48s linear infinite;
+}
+
+.collab-orbit-pulse {
+  transform-origin: 350px 196px;
+  animation: collabOrbitSlow 12s linear infinite;
+}
+
+.collab-stem-pulse {
+  animation: collabStemDashFlow 3.4s linear infinite;
+}
+
+@keyframes collabOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes collabStemDashFlow {
+  from {
+    stroke-dashoffset: 88;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.collab-svg-petal-group {
+  transition: opacity 0.28s ease;
+}
+
+.collab-svg-petal-group.is-dimmed {
+  opacity: 0.65;
+}
+
+.collab-svg-petal-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collab-svg-petal-group.is-active .collab-svg-petal-shape {
+  transform: scale(1.05);
+}
+
+/* Upright Interactive Petal Overlay Labels & Badges */
+.collab-petal-overlay {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 21%;
+  min-width: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 4px;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.collab-petal-overlay:hover,
+.collab-petal-overlay:focus-visible,
+.collab-petal-overlay.is-active {
+  transform: translate(-50%, -50%) scale(1.06);
+  outline: none;
+}
+
+.collab-petal-overlay.is-dimmed {
+  opacity: 0.74;
+}
+
+.collab-petal-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.25px solid rgba(255, 255, 255, 0.68);
+  box-shadow: 0 2px 8px rgba(3, 16, 30, 0.14);
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.collab-petal-overlay:hover .collab-petal-badge,
+.collab-petal-overlay:focus-visible .collab-petal-badge,
+.collab-petal-overlay.is-active .collab-petal-badge {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.collab-petal-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(3, 16, 30, 0.42);
+  white-space: pre-line;
+}
+
+/* Central Original THENAM Leaf (Exact & Unchanged) */
+.collab-central-leaf-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.collab-rosette-hub {
+  position: absolute;
+  left: 50%;
+  top: 47.8%;
+  transform: translate(-50%, -50%);
+  width: 28%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.96) 58%,
+    rgba(244, 252, 255, 0.85) 82%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  z-index: 4;
+  pointer-events: none;
+}
+
+.collab-central-leaf-aura {
+  position: absolute;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 46% 48%,
+    rgba(0, 180, 235, 0.12) 0%,
+    rgba(132, 204, 22, 0.1) 48%,
+    transparent 74%
+  );
+  filter: blur(16px);
+}
+
+.collab-central-leaf-img {
+  position: relative;
+  z-index: 2;
+  width: 92%;
+  max-width: 172px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(14, 165, 233, 0.14));
+}
+
+/* Mobile-only Rosette Fallback (Hidden above 580px) */
+.collab-rosette-mobile {
+  display: none;
+}
+
+.collab-rosette-mobile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.collab-mobile-petal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 16px 12px;
+  min-height: 102px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 12px 32px 12px 32px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 22px rgba(6, 78, 59, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.collab-mobile-petal:hover {
+  transform: translateY(-2px);
+}
+
+.collab-mobile-petal-1,
+.collab-mobile-petal-2,
+.collab-mobile-petal-3 {
+  background: linear-gradient(135deg, #00b4ff 0%, #0284c7 55%, #075985 100%);
+  border: 1.5px solid rgba(126, 243, 255, 0.7);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+}
+.collab-mobile-petal-4,
+.collab-mobile-petal-5,
+.collab-mobile-petal-6 {
+  background: linear-gradient(135deg, #a3e635 0%, #16a34a 55%, #065f46 100%);
+  border: 1.5px solid rgba(217, 249, 157, 0.7);
+  border-radius: 32px 12px 32px 12px;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.22);
+}
+
+/* Bottom CTA */
+.collab-poster-cta-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 34px;
+}
+
+.collab-cta-wing {
+  width: 110px;
+  height: 1.5px;
+  border-radius: 999px;
+}
+
+.collab-cta-wing-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 166, 251, 0.45) 100%);
+}
+
+.collab-cta-wing-right {
+  background: linear-gradient(90deg, rgba(132, 204, 22, 0.5) 0%, transparent 100%);
+}
+
+.collab-become-partner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 32px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0099ff 0%, #06c290 52%, #9ee535 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 153, 255, 0.25), 0 4px 12px rgba(132, 204, 22, 0.2);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.collab-become-partner-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 32px rgba(0, 153, 255, 0.35), 0 6px 16px rgba(132, 204, 22, 0.28);
+  filter: brightness(1.04);
+}
+
+/* Responsive Tablet (<= 1120px) */
+@media (max-width: 1120px) {
+  .collab-poster-stage {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
+  }
+
+  .collab-leaf-constellation {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .collab-side-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .collab-side-rule {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Responsive Small Tablet & Mobile (<= 760px) */
+@media (max-width: 760px) {
+  .collab-poster-section {
+    padding: 64px 0 72px;
+  }
+
+  .collab-poster-eyebrow-line,
+  .collab-cta-wing {
+    width: 44px;
+  }
+
+  .collab-petal-label {
+    font-size: 11px;
+  }
+
+  .collab-petal-badge {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 580px) {
+  .collab-poster-stage {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .collab-rosette-stage {
+    display: none;
+  }
+
+  .collab-rosette-mobile {
+    display: block;
+  }
+
+  .collab-central-leaf-img {
+    width: 156px;
+  }
+
+  .collab-petal-label {
+    font-size: 12.5px;
+    white-space: normal;
+  }
+
+  .collab-become-partner-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 380px) {
+  .collab-rosette-mobile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collab-orbit-dashed,
+  .collab-orbit-pulse,
+  .collab-stem-pulse {
+    animation: none;
+  }
+}
+
 
 
 
