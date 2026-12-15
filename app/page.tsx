@@ -487,11 +487,7 @@ export default function HomePage() {
                 <span className="accent-lime">forward.</span>
               </h1>
 
-              <p className="hero-desc">
-                We build websites, AI-powered applications, and custom software that solve real business problems.
-              </p>
-
-              <div className="hero-btn-row">
+              <div className="hero-btn-row" style={{ marginTop: '10px' }}>
                 <Link href="/services" className="explore-btn">
                   <span>Explore Our Services</span>
                   <ArrowRight size={15} />

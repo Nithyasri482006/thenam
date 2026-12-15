@@ -56,10 +56,7 @@ export default function AboutPage() {
                 Engineered with discipline, <span className="accent-cyan">driven</span> by{' '}
                 <span className="accent-lime">curiosity.</span>
               </h1>
-              <p className="inner-hero-desc">
-                Headquartered in Chennai, Tamil Nadu, Thenam Software Solutions combines human-centered product design with rigorous software engineering to turn ambitious ideas into lasting digital reality.
-              </p>
-              <div className="hero-btn-row">
+              <div className="hero-btn-row" style={{ marginTop: '24px' }}>
                 <Link href="/contact" className="quote-btn">
                   <span>Start a Conversation</span>
                   <ArrowRight size={15} />

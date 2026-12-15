@@ -561,7 +561,9 @@ button {
   background-position: right center;
   background-size: cover;
   overflow: hidden;
-  padding: 85px 0 100px;
+  display: flex;
+  align-items: center;
+  padding: 52px 0 92px;
   min-height: 560px;
   width: 100%;
   max-width: 100vw;
@@ -5933,6 +5935,7 @@ html.light .video-wrapper-glass {
   position: relative;
   z-index: 10;
   max-width: 620px;
+  transform: translateY(-16px);
 }
 
 .about-hero-with-bg .inner-hero-title {
@@ -6019,10 +6022,10 @@ html.light .video-wrapper-glass {
 .services-hero-with-bg {
   position: relative;
   overflow: hidden;
-  min-height: 540px;
+  min-height: clamp(580px, calc(100vh - 104px), 740px);
   display: flex;
   align-items: center;
-  padding: 95px 0 90px;
+  padding: 60px 0 105px;
   background-color: #050b14;
 }
 
@@ -6180,10 +6183,10 @@ html.light .video-wrapper-glass {
 .careers-hero-with-bg {
   position: relative;
   overflow: hidden;
-  min-height: 520px;
+  min-height: clamp(580px, calc(100vh - 104px), 740px);
   display: flex;
   align-items: center;
-  padding: 95px 0 90px;
+  padding: 60px 0 105px;
   background-color: #050b14;
 }
 
@@ -6339,10 +6342,10 @@ html.light .video-wrapper-glass {
 .collaboration-hero-with-bg {
   position: relative;
   overflow: hidden;
-  min-height: 520px;
+  min-height: clamp(580px, calc(100vh - 104px), 740px);
   display: flex;
   align-items: center;
-  padding: 95px 0 90px;
+  padding: 60px 0 105px;
   background-color: #050b14;
 }
 
