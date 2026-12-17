@@ -228,10 +228,7 @@ export default function ServicesPage() {
                 Services designed to <span className="accent-cyan">accelerate</span> your{' '}
                 <span className="accent-lime">business growth.</span>
               </h1>
-              <p className="inner-hero-desc">
-                From high-speed websites starting at <strong>&#8377;1,999*</strong> to enterprise AI solutions and fullscale custom platforms, we engineer technology with precision and care.
-              </p>
-              <div className="hero-btn-row">
+              <div className="hero-btn-row" style={{ marginTop: '24px' }}>
                 <Link href="/contact" className="quote-btn">
                   <span>Get a Free Project Quote</span>
                   <ArrowRight size={15} />

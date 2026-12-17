@@ -40,10 +40,7 @@ export default function CollaborationPage() {
                 Co-engineering the future with <span className="accent-cyan">visionary</span>{' '}
                 <span className="accent-lime">partners.</span>
               </h1>
-              <p className="inner-hero-desc">
-                From early-stage founders building 0-to-1 MVPs to global scale-ups augmenting dedicated tech pods and academic research labs, we partner across transparent, high-agility collaboration frameworks.
-              </p>
-              <div className="hero-btn-row">
+              <div className="hero-btn-row" style={{ marginTop: '24px' }}>
                 <a href="#collaboration" className="quote-btn">
                   <span>Explore Collaboration Models</span>
                   <ArrowRight size={15} />

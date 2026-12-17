@@ -36,14 +36,17 @@
   z-index: 1;
 }
 
+.p-hero-section {
+  min-height: calc(100vh - 76px);
+}
+
 /* Left leaf artwork decorative background element - Hero scoped */
 .p-leaf-bg-left {
   position: absolute;
   top: 0;
   left: 0;
   width: min(680px, 48vw);
-  height: 540px;
-  max-height: 560px;
+  height: 100%;
   pointer-events: none;
   z-index: 1;
   overflow: hidden;

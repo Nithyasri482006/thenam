@@ -112,10 +112,7 @@ export default function CareersPage() {
                 Build the future with a team that <span className="accent-cyan">values</span>{' '}
                 <span className="accent-lime">craftsmanship.</span>
               </h1>
-              <p className="inner-hero-desc">
-                We are a group of passionate software engineers, product designers, and AI researchers based in Chennai. We build technology that solves practical problems and scales globally.
-              </p>
-              <div className="hero-btn-row">
+              <div className="hero-btn-row" style={{ marginTop: '24px' }}>
                 <a href="#open-roles" className="quote-btn">
                   <span>View Open Positions</span>
                   <ArrowRight size={15} />
