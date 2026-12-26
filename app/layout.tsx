@@ -1,15 +1,64 @@
 import { Suspense } from 'react'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import FloatingButtons from '@/components/FloatingButtons'
 import AnalyticsTracker from '@/components/AnalyticsTracker'
+import JsonLd from '@/components/JsonLd'
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+  getMetadataBase,
+} from '@/lib/seo'
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-inter',
+})
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-jakarta',
+})
+
+const metadataBase = getMetadataBase()
 
 export const metadata: Metadata = {
-  title: 'Thenam Software Solutions | Technology That Moves Your Business Forward',
-  description:
-    'We build websites, AI-powered applications, and custom software that solve real business problems. Chennai, Tamil Nadu, India.',
-  generator: 'v0.app',
+  ...(metadataBase ? { metadataBase } : {}),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    type: 'website',
+    locale: 'en_IN',
+    siteName: SITE_NAME,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        alt: SITE_NAME,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
   icons: {
     icon: [
       {
@@ -49,8 +98,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${plusJakartaSans.variable}`}
+      suppressHydrationWarning
+    >
       <body className="antialiased">
+        <JsonLd data={[buildOrganizationSchema(), buildWebsiteSchema()]} />
         <Suspense fallback={null}>
           <AnalyticsTracker />
         </Suspense>
@@ -61,4 +115,3 @@ export default function RootLayout({
     </html>
   )
 }
-

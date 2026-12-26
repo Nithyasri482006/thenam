@@ -119,10 +119,8 @@ export default function CreativePortfolioCarousel({
         zIndex: 10,
         opacity: 1,
         pointerEvents: 'auto' as const,
-        filter: 'brightness(1.05)',
         borderColor: '#38bdf8',
-        boxShadow:
-          '0 0 35px rgba(0, 201, 242, 0.7), 0 0 70px rgba(168, 85, 247, 0.45), 0 20px 50px rgba(0,0,0,0.85)',
+        boxShadow: '0 18px 44px rgba(0, 0, 0, 0.68)',
         width: `${baseW}px`,
         height: `${baseH}px`,
       }
@@ -131,11 +129,10 @@ export default function CreativePortfolioCarousel({
       return {
         transform: `translate3d(${isHero ? 160 : 210}px, 0, -25px) rotateY(-22deg) scale(0.88)`,
         zIndex: 5,
-        opacity: 0.88,
+        opacity: 0.94,
         pointerEvents: 'auto' as const,
-        filter: 'brightness(0.82)',
-        borderColor: 'rgba(255, 255, 255, 0.12)',
-        boxShadow: '0 15px 35px rgba(0,0,0,0.65)',
+        borderColor: 'rgba(255, 255, 255, 0.16)',
+        boxShadow: '0 15px 35px rgba(0,0,0,0.55)',
         width: `${baseW}px`,
         height: `${baseH}px`,
       }
@@ -144,11 +141,10 @@ export default function CreativePortfolioCarousel({
       return {
         transform: `translate3d(${isHero ? 290 : 380}px, 0, -85px) rotateY(-34deg) scale(0.76)`,
         zIndex: 2,
-        opacity: 0.65,
+        opacity: 0.8,
         pointerEvents: 'auto' as const,
-        filter: 'brightness(0.65)',
-        borderColor: 'rgba(255, 255, 255, 0.08)',
-        boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+        borderColor: 'rgba(255, 255, 255, 0.12)',
+        boxShadow: '0 10px 25px rgba(0,0,0,0.45)',
         width: `${baseW}px`,
         height: `${baseH}px`,
       }
@@ -157,11 +153,10 @@ export default function CreativePortfolioCarousel({
       return {
         transform: `translate3d(${isHero ? -160 : -210}px, 0, -25px) rotateY(22deg) scale(0.88)`,
         zIndex: 5,
-        opacity: 0.88,
+        opacity: 0.94,
         pointerEvents: 'auto' as const,
-        filter: 'brightness(0.82)',
-        borderColor: 'rgba(255, 255, 255, 0.12)',
-        boxShadow: '0 15px 35px rgba(0,0,0,0.65)',
+        borderColor: 'rgba(255, 255, 255, 0.16)',
+        boxShadow: '0 15px 35px rgba(0,0,0,0.55)',
         width: `${baseW}px`,
         height: `${baseH}px`,
       }
@@ -170,11 +165,10 @@ export default function CreativePortfolioCarousel({
       return {
         transform: `translate3d(${isHero ? -290 : -380}px, 0, -85px) rotateY(34deg) scale(0.76)`,
         zIndex: 2,
-        opacity: 0.65,
+        opacity: 0.8,
         pointerEvents: 'auto' as const,
-        filter: 'brightness(0.65)',
-        borderColor: 'rgba(255, 255, 255, 0.08)',
-        boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+        borderColor: 'rgba(255, 255, 255, 0.12)',
+        boxShadow: '0 10px 25px rgba(0,0,0,0.45)',
         width: `${baseW}px`,
         height: `${baseH}px`,
       }
@@ -186,7 +180,6 @@ export default function CreativePortfolioCarousel({
         zIndex: 1,
         opacity: 0,
         pointerEvents: 'none' as const,
-        filter: 'brightness(0.5)',
         borderColor: 'transparent',
         boxShadow: 'none',
         width: `${baseW}px`,
@@ -214,11 +207,11 @@ export default function CreativePortfolioCarousel({
           pointerEvents: 'none',
           userSelect: 'none',
           zIndex: 1,
-          opacity: 0.85,
+          opacity: 0.96,
         }}
         aria-hidden="true"
       >
-        {/* Glow backdrop behind cards */}
+        {/* Subtle radial backdrop behind cards */}
         <div
           style={{
             position: 'absolute',
@@ -226,8 +219,7 @@ export default function CreativePortfolioCarousel({
             height: '320px',
             borderRadius: '50%',
             background:
-              'radial-gradient(circle, rgba(0, 201, 242, 0.28) 0%, rgba(168, 85, 247, 0.22) 50%, transparent 75%)',
-            filter: 'blur(55px)',
+              'radial-gradient(circle, rgba(0, 201, 242, 0.14) 0%, rgba(14, 165, 233, 0.08) 50%, transparent 75%)',
             pointerEvents: 'none',
           }}
         />
@@ -263,6 +255,7 @@ export default function CreativePortfolioCarousel({
                 <img
                   src={card.image}
                   alt=""
+                  aria-hidden="true"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -306,8 +299,7 @@ export default function CreativePortfolioCarousel({
           width: '420px',
           height: '420px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, transparent 70%)',
-          filter: 'blur(70px)',
+          background: 'radial-gradient(circle, rgba(0, 201, 242, 0.1) 0%, transparent 70%)',
           pointerEvents: 'none',
         }}
       />
@@ -320,8 +312,7 @@ export default function CreativePortfolioCarousel({
           width: '420px',
           height: '420px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(0, 201, 242, 0.25) 0%, transparent 70%)',
-          filter: 'blur(70px)',
+          background: 'radial-gradient(circle, rgba(132, 204, 22, 0.08) 0%, transparent 70%)',
           pointerEvents: 'none',
         }}
       />
@@ -355,26 +346,25 @@ export default function CreativePortfolioCarousel({
               width: '44px',
               height: '44px',
               borderRadius: '50%',
-              background: 'rgba(8, 18, 34, 0.75)',
-              border: '1px solid rgba(255, 255, 255, 0.18)',
+              background: '#0b162b',
+              border: '1px solid rgba(255, 255, 255, 0.24)',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
               zIndex: 30,
-              backdropFilter: 'blur(10px)',
               transition: 'all 0.22s ease',
-              boxShadow: '0 6px 20px rgba(0,0,0,0.5)',
+              boxShadow: '0 6px 18px rgba(0,0,0,0.45)',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = '#00c9f2'
-              e.currentTarget.style.background = 'rgba(0, 201, 242, 0.2)'
+              e.currentTarget.style.background = '#0f2544'
               e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)'
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.18)'
-              e.currentTarget.style.background = 'rgba(8, 18, 34, 0.75)'
+              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.24)'
+              e.currentTarget.style.background = '#0b162b'
               e.currentTarget.style.transform = 'translateY(-50%) scale(1)'
             }}
           >
@@ -460,26 +450,25 @@ export default function CreativePortfolioCarousel({
               width: '44px',
               height: '44px',
               borderRadius: '50%',
-              background: 'rgba(8, 18, 34, 0.75)',
-              border: '1px solid rgba(255, 255, 255, 0.18)',
+              background: '#0b162b',
+              border: '1px solid rgba(255, 255, 255, 0.24)',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
               zIndex: 30,
-              backdropFilter: 'blur(10px)',
               transition: 'all 0.22s ease',
-              boxShadow: '0 6px 20px rgba(0,0,0,0.5)',
+              boxShadow: '0 6px 18px rgba(0,0,0,0.45)',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = '#00c9f2'
-              e.currentTarget.style.background = 'rgba(0, 201, 242, 0.2)'
+              e.currentTarget.style.background = '#0f2544'
               e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)'
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.18)'
-              e.currentTarget.style.background = 'rgba(8, 18, 34, 0.75)'
+              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.24)'
+              e.currentTarget.style.background = '#0b162b'
               e.currentTarget.style.transform = 'translateY(-50%) scale(1)'
             }}
           >

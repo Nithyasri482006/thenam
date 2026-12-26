@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import './collaboration-partners.css'
 import {
   ArrowRight,
   GraduationCap,
@@ -130,6 +131,33 @@ const COLLAB_CATEGORIES: CollabLeafCategory[] = [
 
 export default function CollaborationSection() {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+
+  const collaborators = [
+    {
+      id: 'tt-dry-cleaning',
+      name: 'TT Dry Cleaning',
+      sector: 'Garment Care & Retail',
+      logo: '/partners/tt-dry-cleaning.png',
+      alt: 'TT Dry Cleaning logo',
+      darkBackdrop: false,
+    },
+    {
+      id: 'smsla',
+      name: 'SMSLA – Testing, Inspection and Training',
+      sector: 'Quality Assurance & Certification',
+      logo: '/partners/smsla.jpg',
+      alt: 'SMSLA – Testing, Inspection and Training logo',
+      darkBackdrop: true,
+    },
+    {
+      id: 'swekas',
+      name: 'Swekas',
+      sector: 'Luxury Ayurvedic D2C',
+      logo: '/partners/swekas.png',
+      alt: 'Swekas logo',
+      darkBackdrop: false,
+    },
+  ]
 
   const clientCollaborations = [
     {
@@ -537,6 +565,55 @@ export default function CollaborationSection() {
       </section>
 
       {/* ========================================================
+          1B. OUR COLLABORATORS (CLEAN WHITE PARTNER LOGO SECTION)
+          ======================================================== */}
+      <section
+        className="collab-partners-section"
+        aria-label="Our Collaborators"
+      >
+        <div className="container">
+          <div className="collab-partners-header">
+            <span className="collab-partners-eyebrow">TRUSTED COLLABORATORS</span>
+            <h2 className="collab-partners-title">
+              Partners Collaborating With{' '}
+              <span className="collab-partners-title-accent">THENAM.</span>
+            </h2>
+            <p className="collab-partners-subtitle">
+              Building lasting digital and operational value alongside our valued industry collaborators.
+            </p>
+          </div>
+
+          <div className="collab-partners-grid">
+            {collaborators.map((partner) => (
+              <div key={partner.id} className="collab-partner-card">
+                <div
+                  className={`collab-partner-logo-stage${partner.darkBackdrop ? ' is-dark-logo' : ''}`}
+                >
+                  <img
+                    src={partner.logo}
+                    alt={partner.alt}
+                    className="collab-partner-logo-img"
+                  />
+                </div>
+                <div style={{ width: '100%' }}>
+                  <div className="collab-partner-divider" aria-hidden="true" />
+                  <h3 className="collab-partner-name">{partner.name}</h3>
+                  <span className="collab-partner-sector">{partner.sector}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="collab-partners-cta-wrap">
+            <Link href="/contact?topic=collaboration" className="collab-become-partner-btn">
+              <span>Become a Collaborator</span>
+              <ArrowRight size={17} strokeWidth={2.3} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
           2. FEATURED CLIENT COLLABORATIONS (BLACK / DARK NAVY SECTION)
           ======================================================== */}
       <section
@@ -560,9 +637,8 @@ export default function CollaborationSection() {
             width: '500px',
             height: '500px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(0, 201, 242, 0.12) 0%, rgba(0, 0, 0, 0) 70%)',
+            background: 'radial-gradient(circle, rgba(0, 201, 242, 0.08) 0%, rgba(0, 0, 0, 0) 70%)',
             pointerEvents: 'none',
-            filter: 'blur(70px)',
           }}
         />
         <div
@@ -574,9 +650,8 @@ export default function CollaborationSection() {
             width: '550px',
             height: '550px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(158, 229, 53, 0.09) 0%, rgba(0, 0, 0, 0) 70%)',
+            background: 'radial-gradient(circle, rgba(158, 229, 53, 0.06) 0%, rgba(0, 0, 0, 0) 70%)',
             pointerEvents: 'none',
-            filter: 'blur(80px)',
           }}
         />
 
@@ -631,8 +706,8 @@ export default function CollaborationSection() {
                 <div
                   key={collab.slug}
                   style={{
-                    background: 'rgba(8, 20, 38, 0.8)',
-                    border: '1px solid rgba(30, 58, 98, 0.7)',
+                    background: '#08162a',
+                    border: '1px solid #1e3a62',
                     borderRadius: '16px',
                     padding: '24px',
                     display: 'flex',
@@ -641,13 +716,13 @@ export default function CollaborationSection() {
                     transition: 'all 0.25s ease',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(0, 201, 242, 0.55)'
-                    e.currentTarget.style.background = 'rgba(12, 28, 52, 0.95)'
+                    e.currentTarget.style.borderColor = '#0ea5e9'
+                    e.currentTarget.style.background = '#0c1f3a'
                     e.currentTarget.style.transform = 'translateY(-3px)'
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(30, 58, 98, 0.7)'
-                    e.currentTarget.style.background = 'rgba(8, 20, 38, 0.8)'
+                    e.currentTarget.style.borderColor = '#1e3a62'
+                    e.currentTarget.style.background = '#08162a'
                     e.currentTarget.style.transform = 'translateY(0)'
                   }}
                 >

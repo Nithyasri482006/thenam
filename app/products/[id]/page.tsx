@@ -1,10 +1,19 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import BookAppointmentButton from '@/components/BookAppointmentButton'
+import JsonLd from '@/components/JsonLd'
 import { getProductById, getAllProductsFromDb } from '@/lib/db'
+import {
+  buildBreadcrumbSchema,
+  buildProductSchema,
+  createPageMetadata,
+  getRequestOrigin,
+  truncateSeoText,
+} from '@/lib/seo'
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,6 +34,38 @@ export const revalidate = 0
 
 interface PageProps {
   params: Promise<{ id: string }>
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params
+  const product = await getProductById(id)
+
+  if (!product) {
+    return createPageMetadata({
+      title: 'Product Not Found | Thenam Software Solutions',
+      description: 'The requested product could not be found.',
+      path: `/products/${id}`,
+      noIndex: true,
+    })
+  }
+
+  const productImage =
+    product.image_url ||
+    (product.id.includes('agri')
+      ? '/projects/featured-agrismart-hq.png'
+      : product.id.includes('zara')
+      ? '/projects/featured-zarabot-hq.png'
+      : product.id.includes('pulse')
+      ? '/projects/featured-bizmgmt-hq.png'
+      : '/projects/featured-ecommerce-hq.png')
+
+  return createPageMetadata({
+    title: `${product.name} — ${product.category} | Thenam Software Solutions`,
+    description: truncateSeoText(product.tagline || product.description),
+    path: `/products/${product.id}`,
+    image: productImage,
+    imageAlt: product.image_alt || `${product.name} showcase`,
+  })
 }
 
 function getBadgeStyle(color?: string) {
@@ -210,7 +251,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   const badgeStyle = getBadgeStyle(product.badge_color)
   const IconComponent = getProductIcon(product.name, product.id)
-  const allProducts = await getAllProductsFromDb(true)
+  const [allProducts, origin] = await Promise.all([
+    getAllProductsFromDb(true),
+    getRequestOrigin(),
+  ])
   const otherProducts = allProducts.filter((p) => p.id !== product.id).slice(0, 4)
 
   const productImage =
@@ -225,6 +269,29 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema(
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Products', path: '/products' },
+              { name: product.name, path: `/products/${product.id}` },
+            ],
+            origin
+          ),
+          buildProductSchema(
+            {
+              id: product.id,
+              name: product.name,
+              category: product.category,
+              tagline: product.tagline,
+              description: product.description,
+              image: productImage,
+            },
+            origin
+          ),
+        ]}
+      />
       <Header />
 
       <main
@@ -236,43 +303,45 @@ export default async function ProductDetailPage({ params }: PageProps) {
           overflow: 'hidden',
         }}
       >
-        {/* Ambient Glows */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: '5%',
-            left: '10%',
-            width: '500px',
-            height: '500px',
-            background: 'radial-gradient(circle, rgba(0, 201, 242, 0.12) 0%, transparent 70%)',
-            pointerEvents: 'none',
-            zIndex: 1,
-          }}
-        />
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: '30%',
-            right: '5%',
-            width: '600px',
-            height: '600px',
-            background: 'radial-gradient(circle, rgba(130, 230, 46, 0.1) 0%, transparent 70%)',
-            pointerEvents: 'none',
-            zIndex: 1,
-          }}
-        />
+        {/* Top Dark Hero Band */}
+        <div style={{ position: 'relative', background: '#031422', overflow: 'hidden' }}>
+          {/* Ambient Glows */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: '5%',
+              left: '10%',
+              width: '500px',
+              height: '500px',
+              background: 'radial-gradient(circle, rgba(0, 201, 242, 0.12) 0%, transparent 70%)',
+              pointerEvents: 'none',
+              zIndex: 1,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: '30%',
+              right: '5%',
+              width: '600px',
+              height: '600px',
+              background: 'radial-gradient(circle, rgba(130, 230, 46, 0.1) 0%, transparent 70%)',
+              pointerEvents: 'none',
+              zIndex: 1,
+            }}
+          />
 
-        <div
-          style={{
-            maxWidth: '1240px',
-            margin: '0 auto',
-            padding: '0 24px 80px',
-            position: 'relative',
-            zIndex: 2,
-          }}
-        >
+          <div
+            style={{
+              maxWidth: '1240px',
+              margin: '0 auto',
+              padding: '0 24px 20px',
+              position: 'relative',
+              zIndex: 2,
+            }}
+          >
           {/* Back Navigation Bar */}
           <div
             style={{
@@ -304,17 +373,28 @@ export default async function ProductDetailPage({ params }: PageProps) {
               <span>Back to Products</span>
             </Link>
 
-            <Link
-              href="/"
+            <nav
+              aria-label="Breadcrumb"
               style={{
                 color: '#94a3b8',
                 fontSize: '13px',
                 fontWeight: 500,
-                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexWrap: 'wrap',
               }}
             >
-              Home / Products / <span style={{ color: '#ffffff' }}>{product.name}</span>
-            </Link>
+              <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/products" style={{ color: '#94a3b8', textDecoration: 'none' }}>
+                Products
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span style={{ color: '#ffffff' }}>{product.name}</span>
+            </nav>
           </div>
 
           {/* ========================================================
@@ -423,11 +503,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     <div
                       key={mIdx}
                       style={{
-                        background: 'rgba(11, 22, 43, 0.85)',
-                        border: '1px solid #1c2e4d',
+                        background: '#0b162b',
+                        border: '1px solid #1e3557',
                         borderRadius: '10px',
                         padding: '12px 14px',
-                        backdropFilter: 'blur(8px)',
                       }}
                     >
                       <span
@@ -597,18 +676,34 @@ export default async function ProductDetailPage({ params }: PageProps) {
               </div>
             </div>
           </section>
+          </div>
+        </div>
 
+        {/* ========================================================
+            WHITE CONTENT SECTION (MATCHING OTHER INNER PAGES)
+            ======================================================== */}
+        <div
+          style={{
+            background: '#ffffff',
+            color: '#0f172a',
+            borderTop: '1px solid #e2e8f0',
+            padding: '72px 0 80px',
+            position: 'relative',
+            zIndex: 2,
+          }}
+        >
+          <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 24px' }}>
           {/* ========================================================
               DESCRIPTION & FEATURES SPLIT
               ======================================================== */}
           <section
             style={{
-              background: '#071224',
+              background: '#ffffff',
               borderRadius: '20px',
-              border: '1px solid #14284b',
+              border: '1px solid #e2e8f0',
               padding: '44px 36px',
               marginBottom: '70px',
-              boxShadow: '0 12px 36px rgba(0,0,0,0.3)',
+              boxShadow: '0 10px 30px rgba(6, 20, 38, 0.05)',
             }}
           >
             <div
@@ -625,7 +720,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     fontSize: '11px',
                     fontWeight: 800,
                     textTransform: 'uppercase',
-                    color: '#00c9f2',
+                    color: '#0284c7',
                     letterSpacing: '0.12em',
                     display: 'block',
                     marginBottom: '10px',
@@ -633,14 +728,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 >
                   REAL-WORLD IMPACT
                 </span>
-                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#ffffff', margin: '0 0 18px', lineHeight: 1.25 }}>
+                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: '0 0 18px', lineHeight: 1.25 }}>
                   {PRODUCT_IMPACT_MAP[product.id]?.heading || `Delivering Measurable Impact with ${product.name}.`}
                 </h2>
                 <div
                   style={{
                     fontSize: '14.5px',
                     lineHeight: '1.75',
-                    color: '#94a3b8',
+                    color: '#475569',
                     whiteSpace: 'pre-line',
                   }}
                 >
@@ -655,7 +750,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     fontSize: '11px',
                     fontWeight: 800,
                     textTransform: 'uppercase',
-                    color: '#82e62e',
+                    color: '#65a30d',
                     letterSpacing: '0.12em',
                     display: 'block',
                     marginBottom: '10px',
@@ -663,7 +758,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 >
                   REAL-WORLD IMPACT
                 </span>
-                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#ffffff', margin: '0 0 18px' }}>
+                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: '0 0 18px' }}>
                   How {product.name} creates value.
                 </h2>
 
@@ -680,8 +775,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
                           display: 'flex',
                           alignItems: 'flex-start',
                           gap: '12px',
-                          background: 'rgba(255, 255, 255, 0.03)',
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          background: '#f8fafc',
+                          border: '1px solid #e2e8f0',
                           padding: '14px 16px',
                           borderRadius: '12px',
                         }}
@@ -691,22 +786,22 @@ export default async function ProductDetailPage({ params }: PageProps) {
                             width: '30px',
                             height: '30px',
                             borderRadius: '8px',
-                            background: pIdx % 2 === 0 ? 'rgba(0, 201, 242, 0.12)' : 'rgba(130, 230, 46, 0.12)',
-                            border: pIdx % 2 === 0 ? '1px solid rgba(0, 201, 242, 0.25)' : '1px solid rgba(130, 230, 46, 0.25)',
+                            background: pIdx % 2 === 0 ? '#e0f2fe' : '#ecfccb',
+                            border: pIdx % 2 === 0 ? '1px solid #bae6fd' : '1px solid #d9f99d',
                             display: 'grid',
                             placeItems: 'center',
                             flexShrink: 0,
                             marginTop: '1px',
                           }}
                         >
-                          <ImpactIcon size={15} style={{ color: pIdx % 2 === 0 ? '#00c9f2' : '#82e62e' }} />
+                          <ImpactIcon size={15} style={{ color: pIdx % 2 === 0 ? '#0284c7' : '#65a30d' }} />
                         </div>
                         <div>
-                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#ffffff', marginBottom: point.detail ? '3px' : 0 }}>
+                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', marginBottom: point.detail ? '3px' : 0 }}>
                             {point.title}
                           </div>
                           {point.detail && (
-                            <div style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
+                            <div style={{ fontSize: '13px', color: '#475569', lineHeight: 1.5 }}>
                               {point.detail}
                             </div>
                           )}
@@ -723,7 +818,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               OTHER PROPRIETARY PLATFORMS
               ======================================================== */}
           {otherProducts.length > 0 && (
-            <section style={{ marginBottom: '40px' }}>
+            <section style={{ marginBottom: '12px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                 <div>
                   <span
@@ -731,13 +826,13 @@ export default async function ProductDetailPage({ params }: PageProps) {
                       fontSize: '11px',
                       fontWeight: 800,
                       textTransform: 'uppercase',
-                      color: '#00c9f2',
+                      color: '#0284c7',
                       letterSpacing: '0.12em',
                     }}
                   >
                     INNOVATION LAB
                   </span>
-                  <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#ffffff', margin: '4px 0 0' }}>
+                  <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', margin: '4px 0 0' }}>
                     More Products by THENAM
                   </h3>
                 </div>
@@ -747,7 +842,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    color: '#38bdf8',
+                    color: '#0284c7',
                     fontSize: '13px',
                     fontWeight: 600,
                     textDecoration: 'none',
@@ -780,14 +875,15 @@ export default async function ProductDetailPage({ params }: PageProps) {
                       key={p.id}
                       href={`/products/${p.id}`}
                       style={{
-                        background: '#071224',
-                        border: '1px solid #14284b',
-                        borderRadius: '12px',
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '14px',
                         padding: '12px',
                         textDecoration: 'none',
                         color: 'inherit',
                         display: 'flex',
                         flexDirection: 'column',
+                        boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
                         transition: 'transform 0.2s ease, border-color 0.2s ease',
                       }}
                     >
@@ -796,7 +892,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
                           aspectRatio: '16/10',
                           borderRadius: '8px',
                           overflow: 'hidden',
-                          background: '#040b15',
+                          background: '#f8fafc',
+                          border: '1px solid #f1f5f9',
                           marginBottom: '10px',
                         }}
                       >
@@ -806,16 +903,17 @@ export default async function ProductDetailPage({ params }: PageProps) {
                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         />
                       </div>
-                      <strong style={{ fontSize: '14px', color: '#ffffff', display: 'block', marginBottom: '2px' }}>
+                      <strong style={{ fontSize: '14px', color: '#0f172a', display: 'block', marginBottom: '2px' }}>
                         {p.name}
                       </strong>
-                      <small style={{ fontSize: '11px', color: '#94a3b8' }}>{p.category}</small>
+                      <small style={{ fontSize: '11.5px', color: '#64748b' }}>{p.category}</small>
                     </Link>
                   )
                 })}
               </div>
             </section>
           )}
+          </div>
         </div>
 
         <CtaBanner />

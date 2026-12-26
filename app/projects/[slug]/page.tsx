@@ -1,10 +1,19 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
+import JsonLd from '@/components/JsonLd'
 import { PROJECTS, ALL_PROJECTS } from '@/lib/projects-data'
 import { getProjectBySlug, getAllProjects } from '@/lib/db'
+import {
+  buildBreadcrumbSchema,
+  buildProjectSchema,
+  createPageMetadata,
+  getRequestOrigin,
+  truncateSeoText,
+} from '@/lib/seo'
 import './project-detail.css'
 import {
   ArrowLeft,
@@ -24,6 +33,30 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const project = (await getProjectBySlug(slug)) || PROJECTS[slug]
+
+  if (!project) {
+    return createPageMetadata({
+      title: 'Project Not Found | Thenam Software Solutions',
+      description: 'The requested project case study could not be found.',
+      path: `/projects/${slug}`,
+      noIndex: true,
+    })
+  }
+
+  const fullTitle = `${project.titleFirst} ${project.titleSecond}`.trim()
+
+  return createPageMetadata({
+    title: `${fullTitle} — ${project.category} Project | Thenam Software Solutions`,
+    description: truncateSeoText(project.subtitle || project.shortDesc),
+    path: `/projects/${project.slug}`,
+    image: project.mockupImage || project.thumbnail || '/projects/swekas-browser-exact.png',
+    imageAlt: `${fullTitle} case study showcase`,
+  })
+}
+
 export async function generateStaticParams() {
   const all = await getAllProjects(true)
   return all.map((p) => ({
@@ -40,11 +73,38 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   }
 
   // Get other active projects for "More Projects Like This"
-  const allProjects = await getAllProjects(false)
+  const [allProjects, origin] = await Promise.all([
+    getAllProjects(false),
+    getRequestOrigin(),
+  ])
   const relatedProjects = allProjects.filter((p) => p.slug !== slug).slice(0, 4)
+  const fullProjectTitle = `${project.titleFirst} ${project.titleSecond}`.trim()
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema(
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Projects', path: '/projects' },
+              { name: fullProjectTitle, path: `/projects/${project.slug}` },
+            ],
+            origin
+          ),
+          buildProjectSchema(
+            {
+              slug: project.slug,
+              title: fullProjectTitle,
+              description: project.subtitle || project.shortDesc,
+              category: project.category,
+              year: project.year,
+              image: project.mockupImage || project.thumbnail,
+            },
+            origin
+          ),
+        ]}
+      />
       <Header />
 
       <main className="p-page-wrapper" style={{ minHeight: '100vh', position: 'relative' }}>
@@ -73,16 +133,24 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           <div className="p-content-container" style={{ maxWidth: '1220px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 10 }}>
-            {/* Back Navigation Link */}
-            <div className="p-back-bar" style={{ padding: '30px 0 24px' }}>
+            {/* Back Navigation & Breadcrumb */}
+            <div className="p-back-bar" style={{ padding: '30px 0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
               <Link
-                href="/"
+                href="/projects"
                 className="p-back-link"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#38bdf8', fontSize: '13.5px', fontWeight: 600, textDecoration: 'none' }}
               >
                 <ArrowLeft size={15} />
-                <span>Back to Home</span>
+                <span>Back to Projects</span>
               </Link>
+
+              <nav aria-label="Breadcrumb" style={{ color: '#94a3b8', fontSize: '13px', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>Home</Link>
+                <span aria-hidden="true">/</span>
+                <Link href="/projects" style={{ color: '#94a3b8', textDecoration: 'none' }}>Projects</Link>
+                <span aria-hidden="true">/</span>
+                <span style={{ color: '#ffffff' }}>{fullProjectTitle}</span>
+              </nav>
             </div>
 
             {/* PROJECT HERO SHOWCASE (Two-column layout matching Image 2) */}
@@ -269,8 +337,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   style={{
                     borderRadius: '16px',
                     background: '#07192d',
-                    border: '2px solid #00c9f2',
-                    boxShadow: '0 0 35px rgba(0, 201, 242, 0.42), 0 20px 55px rgba(0, 0, 0, 0.65)',
+                    border: '1.5px solid #0ea5e9',
+                    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.55)',
                     overflow: 'hidden',
                   }}
                 >
@@ -445,9 +513,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               }}
             >
               {relatedProjects.map((p) => (
-                <Link
+                  <Link
                   key={p.slug}
-                  href={p.slug === 'pink-fish' ? 'https://pink-fish.netlify.app/' : `/projects/${p.slug}`}
+                  href={`/projects/${p.slug}`}
                   className="p-project-card"
                   style={{
                     background: '#ffffff',
