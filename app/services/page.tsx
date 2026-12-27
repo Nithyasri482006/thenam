@@ -5,12 +5,9 @@ import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import DynamicContentBlock from '@/components/DynamicContentBlock'
 import JsonLd from '@/components/JsonLd'
-import SeoFaqSection from '@/components/SeoFaqSection'
 import { getPublicServices } from '@/lib/public-services'
-import { SERVICES_FAQS } from '@/lib/seo-faqs'
 import {
   buildBreadcrumbSchema,
-  buildFaqSchema,
   buildServicesSchema,
   createPageMetadata,
   getRequestOrigin,
@@ -55,6 +52,18 @@ const SERVICE_RELATED_LINKS: Record<string, { href: string; label: string }> = {
   'cloud-devops': { href: '/about', label: 'About Our Engineering' },
 }
 
+const SERVICE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/services/media_1793177571454_be4ff352.jpg': { width: 705, height: 534 },
+  '/services/web-development.jpg': { width: 705, height: 534 },
+  '/services/ai-machine-learning.jpg': { width: 513, height: 525 },
+  '/services/custom-software.jpg': { width: 927, height: 536 },
+  '/services/media_1793177731362_e9e3a465.jpg': { width: 1024, height: 682 },
+  '/services/business-automation.jpg': { width: 1024, height: 682 },
+  '/services/media_1793177742676_42188474.jpg': { width: 1024, height: 543 },
+  '/services/mobile-app-development.jpg': { width: 1024, height: 543 },
+  '/services/cloud-devops.png': { width: 528, height: 534 },
+}
+
 const ICON_MAP: Record<
   string,
   React.ComponentType<{ size?: number | string; style?: React.CSSProperties; className?: string }>
@@ -85,7 +94,6 @@ export default async function ServicesPage() {
             origin
           ),
           buildServicesSchema(serviceCategories, origin),
-          buildFaqSchema(SERVICES_FAQS),
         ]}
       />
       <Header />
@@ -231,15 +239,22 @@ export default async function ServicesPage() {
                             border: '1px solid #e2e8f0',
                           }}
                         >
-                          <img
-                            src={service.image_url}
-                            alt={service.image_alt || `${service.title} - Thenam Software Solutions`}
-                            className="service-card-img"
-                            width={927}
-                            height={536}
-                            loading={index < 3 ? 'eager' : 'lazy'}
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
+                          {(() => {
+                            const dims =
+                              (service.image_url && SERVICE_IMAGE_DIMENSIONS[service.image_url]) ||
+                              { width: 927, height: 536 }
+                            return (
+                              <img
+                                src={service.image_url}
+                                alt={service.image_alt || `${service.title} - Thenam Software Solutions`}
+                                className="service-card-img"
+                                width={dims.width}
+                                height={dims.height}
+                                loading={index < 3 ? 'eager' : 'lazy'}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                              />
+                            )
+                          })()}
                         </div>
                       )}
 
@@ -440,15 +455,6 @@ export default async function ServicesPage() {
             </div>
           </div>
         </section>
-
-        <SeoFaqSection
-          eyebrow="SERVICE QUESTIONS"
-          heading="Software Services"
-          headingHighlight="FAQ"
-          description="Practical details about our software development services, workflow, and project scoping."
-          faqs={SERVICES_FAQS}
-          background="white"
-        />
 
         <CtaBanner />
       </main>

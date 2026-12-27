@@ -25,7 +25,7 @@ export const HOME_FAQS: SeoFaqItem[] = [
   {
     question: 'How do I request a project quote or consultation?',
     answer:
-      'You can configure your service scope, budget tier, preferred timeline, and optional NDA request through our online quote form or reach our Chennai team at hello@thenamsoft.com.',
+      'You can configure your service scope, budget tier, preferred timeline, and optional NDA request through our online quote form or reach our Chennai team at admin@thenamsoftwaresolutions.com.',
     linkHref: '/contact',
     linkLabel: 'Get a Free Project Quote',
   },

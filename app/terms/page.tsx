@@ -82,8 +82,8 @@ export default function TermsPage() {
                 </h2>
                 <p>
                   Questions regarding these terms can be directed to{' '}
-                  <a href="mailto:hello@thenamsoft.com" style={{ color: '#0284c7', fontWeight: 600 }}>
-                    hello@thenamsoft.com
+                  <a href="mailto:admin@thenamsoftwaresolutions.com" style={{ color: '#0284c7', fontWeight: 600 }}>
+                    admin@thenamsoftwaresolutions.com
                   </a>{' '}
                   or via our <Link href="/contact" style={{ color: '#0284c7', fontWeight: 600 }}>Contact page</Link>.
                 </p>

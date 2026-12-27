@@ -108,8 +108,8 @@ export default async function ServiceLandingTemplate({ config }: ServiceLandingT
                   <span>Request a Free Consultation</span>
                   <ArrowRight size={15} />
                 </Link>
-                <a href="#capabilities" className="explore-btn">
-                  <span>Explore Capabilities</span>
+                <a href={config.capabilities ? '#capabilities' : '#overview'} className="explore-btn">
+                  <span>{config.capabilities ? 'Explore Capabilities' : 'Explore Overview'}</span>
                   <ArrowRight size={15} />
                 </a>
               </div>
@@ -120,7 +120,7 @@ export default async function ServiceLandingTemplate({ config }: ServiceLandingT
         {/* ========================================================
             SERVICE OVERVIEW & BUSINESS VALUE
             ======================================================== */}
-        <section className="inner-white-section">
+        <section className="inner-white-section" id="overview">
           <div className="container">
             <div
               style={{
@@ -224,94 +224,96 @@ export default async function ServiceLandingTemplate({ config }: ServiceLandingT
         {/* ========================================================
             CAPABILITIES GRID
             ======================================================== */}
-        <section className="inner-pale-section" id="capabilities">
-          <div className="container">
-            <div className="section-head-split" style={{ marginBottom: '44px' }}>
-              <div>
-                <span className="section-eyebrow">
-                  <Layers size={12} style={{ display: 'inline', marginRight: '6px' }} />
-                  {config.capabilities.eyebrow}
-                </span>
-                <h2 className="section-title-large">
-                  {config.capabilities.titleStart}{' '}
-                  <span className="accent-cyan-dark">{config.capabilities.titleCyan}</span>{' '}
-                  <span className="accent-lime-dark">{config.capabilities.titleLime}</span>
-                </h2>
+        {config.capabilities && (
+          <section className="inner-pale-section" id="capabilities">
+            <div className="container">
+              <div className="section-head-split" style={{ marginBottom: '44px' }}>
+                <div>
+                  <span className="section-eyebrow">
+                    <Layers size={12} style={{ display: 'inline', marginRight: '6px' }} />
+                    {config.capabilities.eyebrow}
+                  </span>
+                  <h2 className="section-title-large">
+                    {config.capabilities.titleStart}{' '}
+                    <span className="accent-cyan-dark">{config.capabilities.titleCyan}</span>{' '}
+                    <span className="accent-lime-dark">{config.capabilities.titleLime}</span>
+                  </h2>
+                </div>
+                <p className="section-desc-light" style={{ maxWidth: '420px' }}>
+                  {config.capabilities.subtitle}
+                </p>
               </div>
-              <p className="section-desc-light" style={{ maxWidth: '420px' }}>
-                {config.capabilities.subtitle}
-              </p>
-            </div>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                gap: '24px',
-              }}
-            >
-              {config.capabilities.items.map((cap, idx) => (
-                <article
-                  key={cap.title}
-                  style={{
-                    background: '#ffffff',
-                    border: '1px solid #e2e8f0',
-                    borderTop: idx % 2 === 0 ? '3px solid #00c9f2' : '3px solid #84cc16',
-                    borderRadius: '18px',
-                    padding: '26px',
-                    boxShadow: '0 6px 20px rgba(15, 23, 42, 0.04)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '14px',
-                  }}
-                >
-                  <h3
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+                  gap: '24px',
+                }}
+              >
+                {config.capabilities.items.map((cap, idx) => (
+                  <article
+                    key={cap.title}
                     style={{
-                      fontSize: '19px',
-                      fontWeight: 800,
-                      color: '#0f172a',
-                      margin: 0,
-                      letterSpacing: '-0.02em',
-                    }}
-                  >
-                    {cap.title}
-                  </h3>
-                  <p style={{ fontSize: '14px', lineHeight: 1.65, color: '#475569', margin: 0 }}>
-                    {cap.description}
-                  </p>
-                  <div
-                    style={{
-                      borderTop: '1px solid #f1f5f9',
-                      paddingTop: '12px',
+                      background: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      borderTop: idx % 2 === 0 ? '3px solid #00c9f2' : '3px solid #84cc16',
+                      borderRadius: '18px',
+                      padding: '26px',
+                      boxShadow: '0 6px 20px rgba(15, 23, 42, 0.04)',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '8px',
+                      gap: '14px',
                     }}
                   >
-                    {cap.points.map((pt) => (
-                      <div
-                        key={pt}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          gap: '8px',
-                          fontSize: '13px',
-                          color: '#1e293b',
-                        }}
-                      >
-                        <CheckCircle2
-                          size={14}
-                          style={{ color: '#10b981', flexShrink: 0, marginTop: '3px' }}
-                        />
-                        <span>{pt}</span>
-                      </div>
-                    ))}
-                  </div>
-                </article>
-              ))}
+                    <h3
+                      style={{
+                        fontSize: '19px',
+                        fontWeight: 800,
+                        color: '#0f172a',
+                        margin: 0,
+                        letterSpacing: '-0.02em',
+                      }}
+                    >
+                      {cap.title}
+                    </h3>
+                    <p style={{ fontSize: '14px', lineHeight: 1.65, color: '#475569', margin: 0 }}>
+                      {cap.description}
+                    </p>
+                    <div
+                      style={{
+                        borderTop: '1px solid #f1f5f9',
+                        paddingTop: '12px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px',
+                      }}
+                    >
+                      {cap.points.map((pt) => (
+                        <div
+                          key={pt}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            gap: '8px',
+                            fontSize: '13px',
+                            color: '#1e293b',
+                          }}
+                        >
+                          <CheckCircle2
+                            size={14}
+                            style={{ color: '#10b981', flexShrink: 0, marginTop: '3px' }}
+                          />
+                          <span>{pt}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* ========================================================
             WHO THIS IS SUITABLE FOR

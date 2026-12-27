@@ -255,7 +255,7 @@ export default function ContactPage() {
 
                     <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
                       <a
-                        href={`https://wa.me/919876543210?text=Hi%20Thenam%20team,%20I%20just%20submitted%20a%20quote%20request%20for%20${encodeURIComponent(currentServiceObj.name)}.%20Looking%20forward%20to%20discussing!`}
+                        href={`https://wa.me/919791656408?text=Hi%20Thenam%20team,%20I%20just%20submitted%20a%20quote%20request%20for%20${encodeURIComponent(currentServiceObj.name)}.%20Looking%20forward%20to%20discussing!`}
                         target="_blank"
                         rel="noreferrer"
                         className="quote-btn"
@@ -402,7 +402,7 @@ export default function ContactPage() {
                             required
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
-                            placeholder="+91 98765 43210"
+                            placeholder="+91 97916 56408"
                             style={{ padding: '11px 13px', borderRadius: '8px', border: '1.5px solid #cbd5e1', fontSize: '13.5px', background: '#f8fafc' }}
                           />
                         </label>
@@ -538,7 +538,7 @@ export default function ContactPage() {
                     Need an immediate conversation?
                   </span>
                   <a
-                    href="https://wa.me/919876543210"
+                    href="https://wa.me/919791656408"
                     target="_blank"
                     rel="noreferrer"
                     style={{
@@ -556,7 +556,7 @@ export default function ContactPage() {
                     }}
                   >
                     <MessageSquare size={14} />
-                    <span>WhatsApp: +91 98765 43210</span>
+                    <span>WhatsApp: +91 97916 56408</span>
                   </a>
                 </div>
               </div>
@@ -588,8 +588,8 @@ export default function ContactPage() {
                 </h3>
                 <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: 1.6, margin: '0 0 16px' }}>
                   Thenam Software Solutions<br />
-                  Chennai, Tamil Nadu, India<br />
-                  OMR IT Highway Corridor
+                  28, Ponniyamman Koil Street, Alapakkam,<br />
+                  Porur, Chennai, Tamil Nadu 600116
                 </p>
                 <div style={{ marginTop: 'auto', fontSize: '12px', fontWeight: '700', color: '#0284c7' }}>
                   Mon – Sat: 9:00 AM – 7:00 PM IST
@@ -606,8 +606,8 @@ export default function ContactPage() {
                 </h3>
                 <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: 1.6, margin: '0 0 16px' }}>
                   Inquiries &amp; New Projects:<br />
-                  <a href="mailto:hello@thenamsoft.com" style={{ color: '#0f172a', fontWeight: '700', textDecoration: 'underline' }}>
-                    hello@thenamsoft.com
+                  <a href="mailto:admin@thenamsoftwaresolutions.com" style={{ color: '#0f172a', fontWeight: '700', textDecoration: 'underline' }}>
+                    admin@thenamsoftwaresolutions.com
                   </a>
                   <br />
                   Technical Escalations: <span style={{ color: '#334155' }}>projects@thenamsoft.com</span>
@@ -627,8 +627,8 @@ export default function ContactPage() {
                 </h3>
                 <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: 1.6, margin: '0 0 16px' }}>
                   Direct voice consultation:<br />
-                  <a href="tel:+919876543210" style={{ color: '#0f172a', fontWeight: '700' }}>
-                    +91 98765 43210
+                  <a href="tel:+919791656408" style={{ color: '#0f172a', fontWeight: '700' }}>
+                    +91 97916 56408
                   </a>
                   <br />
                   WhatsApp business account available 24/7 for urgent client requests.

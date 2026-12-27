@@ -4,13 +4,10 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import JsonLd from '@/components/JsonLd'
-import SeoFaqSection from '@/components/SeoFaqSection'
 import { ALL_PROJECTS } from '@/lib/projects-data'
 import { getAllProjects } from '@/lib/db'
-import { PROJECTS_FAQS } from '@/lib/seo-faqs'
 import {
   buildBreadcrumbSchema,
-  buildFaqSchema,
   createPageMetadata,
   getRequestOrigin,
 } from '@/lib/seo'
@@ -52,7 +49,6 @@ export default async function ProjectsIndexPage() {
             ],
             origin
           ),
-          buildFaqSchema(PROJECTS_FAQS),
         ]}
       />
       <Header />
@@ -318,15 +314,6 @@ export default async function ProjectsIndexPage() {
             )}
           </div>
         </section>
-
-        <SeoFaqSection
-          eyebrow="PORTFOLIO QUESTIONS"
-          heading="Client Projects"
-          headingHighlight="FAQ"
-          description="How our portfolio case studies are structured and how to scope a similar build."
-          faqs={PROJECTS_FAQS}
-          background="pale"
-        />
 
         <CtaBanner />
       </main>

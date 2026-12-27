@@ -81,9 +81,9 @@ export default function PrivacyPolicyPage() {
                   4. Contact
                 </h2>
                 <p>
-                  For questions or requests regarding your submitted information, contact Thenam Software Solutions (Chennai, Tamil Nadu, India) at{' '}
-                  <a href="mailto:hello@thenamsoft.com" style={{ color: '#0284c7', fontWeight: 600 }}>
-                    hello@thenamsoft.com
+                  For questions or requests regarding your submitted information, contact Thenam Software Solutions (28, Ponniyamman Koil Street, Alapakkam, Porur, Chennai, Tamil Nadu 600116) at{' '}
+                  <a href="mailto:admin@thenamsoftwaresolutions.com" style={{ color: '#0284c7', fontWeight: 600 }}>
+                    admin@thenamsoftwaresolutions.com
                   </a>{' '}
                   or visit our <Link href="/contact" style={{ color: '#0284c7', fontWeight: 600 }}>Contact page</Link>.
                 </p>

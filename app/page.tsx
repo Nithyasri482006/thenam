@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import HomePageClient from '@/components/HomePageClient'
 import JsonLd from '@/components/JsonLd'
-import { HOME_FAQS } from '@/lib/seo-faqs'
-import { buildBreadcrumbSchema, buildFaqSchema, createPageMetadata } from '@/lib/seo'
+import { buildBreadcrumbSchema, createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Software Development Company in Chennai | Thenam',
@@ -26,7 +25,6 @@ export default function HomePage() {
       <JsonLd
         data={[
           buildBreadcrumbSchema([{ name: 'Home', path: '/' }]),
-          buildFaqSchema(HOME_FAQS),
         ]}
       />
       <HomePageClient />

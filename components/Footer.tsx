@@ -92,15 +92,15 @@ export default function Footer() {
           <ul className="footer-contact-list">
             <li>
               <MapPin size={14} className="contact-icon" />
-              <span>Chennai, Tamil Nadu, India</span>
+              <span>28, Ponniyamman Koil Street, Alapakkam, Porur, Chennai, Tamil Nadu 600116</span>
             </li>
             <li>
               <Mail size={14} className="contact-icon" />
-              <a href="mailto:hello@thenamsoft.com">hello@thenamsoft.com</a>
+              <a href="mailto:admin@thenamsoftwaresolutions.com">admin@thenamsoftwaresolutions.com</a>
             </li>
             <li>
               <Phone size={14} className="contact-icon" />
-              <a href="tel:+919876543210">+91 98765 43210</a>
+              <a href="tel:+919791656408">+91 97916 56408</a>
             </li>
           </ul>
 
@@ -143,7 +143,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://wa.me/916380456410"
+              href="https://wa.me/919791656408"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"

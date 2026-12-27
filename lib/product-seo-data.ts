@@ -402,28 +402,6 @@ export const PRODUCT_SEO_MAP: Record<string, ProductSeoConfig> = {
         href: '/projects',
       },
     ],
-    faqs: [
-      {
-        question: 'What does Paper Heros offer?',
-        answer:
-          'Paper Heros offers DIY 3D paper craft kits inspired by popular anime and superhero themes, paired with beginner-friendly cutting and folding instructions.',
-        linkHref: '/products',
-        linkLabel: 'Browse all Thenam products',
-      },
-      {
-        question: 'Who are Paper Heros DIY craft kits intended for?',
-        answer:
-          'The kits and step-by-step guides are designed for children, students, anime fans, and creative hobbyists looking for a cut, fold, and assemble craft project.',
-        linkHref: '/contact',
-        linkLabel: 'Contact Thenam about this showcase',
-      },
-      {
-        question: 'What online shopping features are demonstrated on Paper Heros?',
-        answer:
-          'The experience highlights themed product collections, dedicated shopping views, favorites/wishlist controls, and step-by-step building instructions.',
-        linkHref: '/products/commerceflow',
-        linkLabel: 'See E-Commerce Platform features',
-      },
-    ],
+    faqs: [],
   },
 }

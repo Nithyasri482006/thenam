@@ -89,50 +89,6 @@ export default function AboutPage() {
         </section>
 
         {/* ========================================================
-            COMPANY INTRODUCTION & MISSION (WHITE EDITORIAL SPLIT)
-            ======================================================== */}
-        <section className="inner-white-section" style={{ padding: '78px 0' }} aria-label="Who We Are">
-          <div className="container">
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-                gap: '44px',
-                alignItems: 'center',
-              }}
-            >
-              <div>
-                <span className="section-eyebrow">WHO WE ARE · CHENNAI, INDIA</span>
-                <h2 className="section-title-large">
-                  Engineering software built for{' '}
-                  <span className="accent-cyan-dark">real</span>{' '}
-                  <span className="accent-lime-dark">business outcomes.</span>
-                </h2>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <p style={{ fontSize: '15.5px', lineHeight: 1.72, color: '#334155', margin: 0 }}>
-                  Thenam Software Solutions is a Chennai-based technology company focused on practical custom software development, high-speed web and mobile applications, AI-powered workflows, and end-to-end digital transformation.
-                </p>
-                <p style={{ fontSize: '15px', lineHeight: 1.7, color: '#475569', margin: 0 }}>
-                  From agile startups launching their first digital storefront to growing teams automating daily operations, our engineers combine clean architecture, crisp user interfaces, and reliable delivery.
-                </p>
-                <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', paddingTop: '6px' }}>
-                  <Link href="/services" className="view-all-link">
-                    <span>Explore Our Services</span>
-                    <ArrowRight size={14} />
-                  </Link>
-                  <Link href="/projects" className="view-all-link">
-                    <span>View Client Case Studies</span>
-                    <ArrowRight size={14} />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================
             OUR CREATIVE PORTFOLIO (MOVING SPOTLIGHT CAROUSEL)
             ======================================================== */}
         <CreativePortfolioCarousel variant="section" autoPlay={true} />

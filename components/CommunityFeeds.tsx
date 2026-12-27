@@ -250,7 +250,7 @@ export default function CommunityFeeds() {
                   <span>Harishwaran. P (CEO) · Jayamurugan V (Founder)</span>
                 </div>
                 <div className="ig-compact-bio-sub">
-                  <span>🌐 AI | Web | Cloud · Porur, Chennai 600116</span>
+                  <span>🌐 AI | Web | Cloud · Alapakkam, Porur, Chennai 600116</span>
                 </div>
               </div>
 
@@ -362,7 +362,7 @@ export default function CommunityFeeds() {
                     <div key={post.id} className="li-post-card">
                       <div className="li-post-meta">
                         <div className="li-author-avatar">
-                          <img src="/thenam-logo.png" alt="Author" width={518} height={135} />
+                          <img src="/thenam-logo.png" alt="Thenam Software Solutions" width={518} height={135} />
                         </div>
                         <div>
                           <span className="li-author-name">Thenam Software Solutions</span>

@@ -9,81 +9,100 @@ import DynamicContentBlock from '@/components/DynamicContentBlock'
 import {
   Sparkles,
   ArrowRight,
+  GraduationCap,
   Briefcase,
-  MapPin,
-  Clock,
   CheckCircle2,
   Send,
+  AlertCircle,
 } from 'lucide-react'
 
-export default function CareersPage() {
-  const [submitted, setSubmitted] = useState(false)
-  const [selectedRole, setSelectedRole] = useState('')
+type ApplicationType = 'internship' | 'employee'
 
-  const jobs = [
-    {
-      id: 'fullstack-engineer',
-      title: 'Full Stack Next.js / TypeScript Engineer',
-      department: 'Engineering',
-      location: 'Chennai / Remote',
-      type: 'Full-time',
-      experience: '2 - 5 years',
-      desc: 'Architect and ship customer-facing web apps, SaaS dashboards, and performant APIs using Next.js 16, React 19, TypeScript, and PostgreSQL.',
-      skills: ['Next.js (App Router)', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-    },
-    {
-      id: 'ai-ml-engineer',
-      title: 'AI & Machine Learning Specialist',
-      department: 'AI Labs',
-      location: 'Chennai / Hybrid',
-      type: 'Full-time',
-      experience: '2 - 4 years',
-      desc: 'Build custom LLM agents, multi-modal vision models, and RAG pipelines for our enterprise tools and AgriSmart agritech platform.',
-      skills: ['Python', 'FastAPI', 'PyTorch / HuggingFace', 'Vector DBs (Pinecone/pgvector)', 'LangChain/LlamaIndex'],
-    },
-    {
-      id: 'ui-ux-designer',
-      title: 'Senior Product & UI/UX Designer',
-      department: 'Product Design',
-      location: 'Remote',
-      type: 'Full-time',
-      experience: '3 - 6 years',
-      desc: 'Craft world-class visual design systems, micro-interactions, responsive mockups, and client design deliverables in Figma.',
-      skills: ['Figma', 'Design Systems', 'Micro-animations', 'User Research', 'Prototyping'],
-    },
-    {
-      id: 'frontend-intern',
-      title: 'Frontend Developer Intern',
-      department: 'Engineering',
-      location: 'Chennai / Remote',
-      type: 'Internship (3-6 Months)',
-      experience: 'Fresher / College Students',
-      desc: 'Gain hands-on experience building modern web applications with expert guidance, practical projects, and real-world development workflows.',
-      skills: ['HTML5/CSS3', 'JavaScript/TypeScript', 'React Basics', 'Git / GitHub', 'Curiosity to learn'],
-    },
-  ]
+const INTERNSHIP_DOMAINS = [
+  'Web & Full-Stack Development',
+  'Frontend Development (React / Next.js)',
+  'Backend & API Engineering',
+  'AI Agent & Automation Development',
+  'Mobile App Development',
+  'UI/UX & Product Design',
+]
+
+export default function CareersPage() {
+  const [activeForm, setActiveForm] = useState<ApplicationType>('internship')
+  const [submitting, setSubmitting] = useState(false)
+  const [submittedType, setSubmittedType] = useState<ApplicationType | null>(null)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+  const handleSelectApplication = (type: ApplicationType) => {
+    setActiveForm(type)
+    setSubmittedType(null)
+    setErrorMessage(null)
+    const formEl = document.getElementById('application-form')
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
 
   const handleApply = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSubmitted(true)
+    setSubmitting(true)
+    setErrorMessage(null)
+
+    const form = e.currentTarget
+    const formData = new FormData(form)
+    const isInternship = activeForm === 'internship'
+    const roleValue = isInternship
+      ? `Internship - ${String(formData.get('internshipDomain') || '').trim()}`
+      : String(formData.get('position') || '').trim()
+
     try {
-      const formData = new FormData(e.currentTarget)
-      await fetch('/api/applications', {
+      const res = await fetch('/api/applications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName: formData.get('fullName'),
           email: formData.get('email'),
           phone: formData.get('phone'),
-          role: selectedRole || formData.get('role'),
+          role: roleValue,
+          experienceLevel: isInternship ? 'Internship' : 'Employee',
           portfolioLink: formData.get('portfolio'),
           message: formData.get('message'),
         }),
       })
+
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to submit application. Please try again.')
+      }
+
+      setSubmittedType(activeForm)
+      form.reset()
     } catch (err) {
-      console.error('Application submission error:', err)
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Unable to submit your application right now.'
+      )
+    } finally {
+      setSubmitting(false)
     }
-    setTimeout(() => setSubmitted(false), 8000)
+  }
+
+  const inputStyle: React.CSSProperties = {
+    padding: '11px 14px',
+    borderRadius: '8px',
+    border: '1px solid #cbd5e1',
+    background: '#ffffff',
+    fontSize: '13.5px',
+    color: '#0f172a',
+    width: '100%',
+  }
+
+  const labelStyle: React.CSSProperties = {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+    fontSize: '12.5px',
+    fontWeight: 700,
+    color: '#334155',
   }
 
   return (
@@ -95,7 +114,6 @@ export default function CareersPage() {
             CAREERS HERO SECTION
             ======================================================== */}
         <section className="inner-page-hero careers-hero-with-bg" aria-label="Careers Header">
-          {/* Background image layers */}
           <div className="careers-hero-bg-layer" aria-hidden="true">
             <div className="careers-hero-bg-img" />
             <div className="careers-hero-gradient-overlay" />
@@ -113,8 +131,8 @@ export default function CareersPage() {
                 <span className="accent-lime">craftsmanship.</span>
               </h1>
               <div className="hero-btn-row" style={{ marginTop: '24px' }}>
-                <a href="#open-roles" className="quote-btn">
-                  <span>View Open Positions</span>
+                <a href="#application-options" className="quote-btn">
+                  <span>Apply Now</span>
                   <ArrowRight size={15} />
                 </a>
                 <Link href="/about" className="explore-btn">
@@ -127,154 +145,364 @@ export default function CareersPage() {
         </section>
 
         {/* ========================================================
-            OPEN ROLES
+            TWO APPLICATION OPTIONS
             ======================================================== */}
-        <section className="inner-pale-section" id="open-roles">
+        <section className="inner-pale-section" id="application-options">
           <div className="container">
-            <div className="section-head-split" style={{ marginBottom: '45px' }}>
+            <div className="section-head-split" style={{ marginBottom: '40px' }}>
               <div>
-                <span className="section-eyebrow">CURRENT VACANCIES</span>
+                <span className="section-eyebrow">CAREER APPLICATIONS</span>
                 <h2 className="section-title-large">
-                  Explore open <span className="accent-cyan-dark">opportunities.</span>
+                  Choose your <span className="accent-cyan-dark">application</span>{' '}
+                  <span className="accent-lime-dark">track.</span>
                 </h2>
               </div>
-              <p className="section-desc-light" style={{ maxWidth: '420px' }}>
-                Don’t see your exact role? Reach out anyway at <strong style={{ color: '#0284c7' }}>careers@thenamsoft.com</strong>.
-              </p>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              {jobs.map((job) => (
-                <div
-                  key={job.id}
-                  style={{
-                    background: '#ffffff',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '16px',
-                    padding: '28px',
-                    boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '20px',
-                    transition: 'border-color 0.2s',
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '14px' }}>
-                    <div>
-                      <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '8px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: '800', background: '#f1f5f9', color: '#475569', padding: '3px 8px', borderRadius: '4px' }}>
-                          {job.department}
-                        </span>
-                        <span style={{ fontSize: '11px', fontWeight: '800', background: '#ecfdf5', color: '#059669', padding: '3px 8px', borderRadius: '4px' }}>
-                          {job.type}
-                        </span>
-                      </div>
-                      <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#0f172a', margin: '0 0 6px' }}>{job.title}</h3>
-                      <div style={{ display: 'flex', gap: '16px', fontSize: '12px', color: '#64748b' }}>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><MapPin size={13} /> {job.location}</span>
-                      </div>
-                    </div>
-
-                    <a
-                      href="https://campus.thenamsoftwaresolutions.com"
-                      className="quote-btn"
-                    >
-                      <span>Apply Now</span>
-                      <ArrowRight size={14} />
-                    </a>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                gap: '24px',
+              }}
+            >
+              {/* Option 1: Internship Applications */}
+              <div
+                style={{
+                  background: '#ffffff',
+                  border: activeForm === 'internship' ? '2px solid #0ea5e9' : '1px solid #e2e8f0',
+                  borderRadius: '18px',
+                  padding: '32px',
+                  boxShadow: '0 6px 22px rgba(15, 23, 42, 0.05)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '20px',
+                }}
+              >
+                <div>
+                  <div
+                    className="service-icon-wrap cyan"
+                    style={{ margin: '0 0 18px', width: '48px', height: '48px', borderRadius: '12px' }}
+                  >
+                    <GraduationCap size={24} />
                   </div>
-
-                  <p style={{ fontSize: '14.5px', color: '#475569', margin: 0, lineHeight: '1.68' }}>{job.desc}</p>
-
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', borderTop: '1px solid #f8fafc', paddingTop: '14px' }}>
-                    {job.skills.map((skill, idx) => (
-                      <span key={idx} className="tag-pill" style={{ background: '#f8fafc' }}>{skill}</span>
-                    ))}
-                  </div>
+                  <h3 style={{ fontSize: '21px', fontWeight: 800, color: '#0f172a', margin: '0 0 10px' }}>
+                    Internship Applications
+                  </h3>
+                  <p style={{ fontSize: '14.5px', lineHeight: 1.65, color: '#475569', margin: 0 }}>
+                    Apply for hands-on engineering and design internships to work on real software workflows with mentorship from the THENAM team.
+                  </p>
                 </div>
-              ))}
+
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectApplication('internship')}
+                    className="quote-btn"
+                    aria-pressed={activeForm === 'internship'}
+                  >
+                    <span>Apply</span>
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Option 2: Employee Applications */}
+              <div
+                style={{
+                  background: '#ffffff',
+                  border: activeForm === 'employee' ? '2px solid #84cc16' : '1px solid #e2e8f0',
+                  borderRadius: '18px',
+                  padding: '32px',
+                  boxShadow: '0 6px 22px rgba(15, 23, 42, 0.05)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '20px',
+                }}
+              >
+                <div>
+                  <div
+                    className="service-icon-wrap lime"
+                    style={{ margin: '0 0 18px', width: '48px', height: '48px', borderRadius: '12px' }}
+                  >
+                    <Briefcase size={24} />
+                  </div>
+                  <h3 style={{ fontSize: '21px', fontWeight: 800, color: '#0f172a', margin: '0 0 10px' }}>
+                    Employee Applications
+                  </h3>
+                  <p style={{ fontSize: '14.5px', lineHeight: 1.65, color: '#475569', margin: 0 }}>
+                    Submit a general employee application to share your department focus, engineering background, and portfolio with our team.
+                  </p>
+                </div>
+
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectApplication('employee')}
+                    className="quote-btn"
+                    aria-pressed={activeForm === 'employee'}
+                  >
+                    <span>Apply</span>
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ========================================================
-            QUICK APPLICATION FORM
+            APPLICATION FORM
             ======================================================== */}
         <section className="inner-white-section" id="application-form">
-          <div className="container" style={{ maxWidth: '750px' }}>
-            <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-              <span className="section-eyebrow">DIRECT APPLICATION</span>
-              <h2 className="section-title-large">Send your profile to Thenam.</h2>
-              <p className="section-desc-light" style={{ margin: '8px auto 0' }}>
-                We review every application personally and respond within 48 business hours.
-              </p>
+          <div className="container" style={{ maxWidth: '760px' }}>
+            <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+              <span className="section-eyebrow">
+                {activeForm === 'internship' ? 'INTERNSHIP APPLICATION FORM' : 'EMPLOYEE APPLICATION FORM'}
+              </span>
+              <h2 className="section-title-large">
+                {activeForm === 'internship' ? 'Apply for an Internship' : 'Submit Employee Application'}
+              </h2>
             </div>
 
-            {submitted ? (
-              <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '12px', padding: '36px', textAlign: 'center' }}>
+            {/* Track Switcher */}
+            <div
+              role="tablist"
+              aria-label="Application form type"
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+                gap: '12px',
+                marginBottom: '28px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeForm === 'internship'}
+                onClick={() => {
+                  setActiveForm('internship')
+                  setSubmittedType(null)
+                  setErrorMessage(null)
+                }}
+                style={{
+                  padding: '10px 20px',
+                  borderRadius: '999px',
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                  border: activeForm === 'internship' ? '1.5px solid #0284c7' : '1px solid #cbd5e1',
+                  background: activeForm === 'internship' ? '#e0f2fe' : '#ffffff',
+                  color: activeForm === 'internship' ? '#0369a1' : '#475569',
+                  cursor: 'pointer',
+                }}
+              >
+                Internship Applications
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeForm === 'employee'}
+                onClick={() => {
+                  setActiveForm('employee')
+                  setSubmittedType(null)
+                  setErrorMessage(null)
+                }}
+                style={{
+                  padding: '10px 20px',
+                  borderRadius: '999px',
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                  border: activeForm === 'employee' ? '1.5px solid #65a30d' : '1px solid #cbd5e1',
+                  background: activeForm === 'employee' ? '#ecfccb' : '#ffffff',
+                  color: activeForm === 'employee' ? '#3f6212' : '#475569',
+                  cursor: 'pointer',
+                }}
+              >
+                Employee Applications
+              </button>
+            </div>
+
+            {submittedType ? (
+              <div
+                style={{
+                  background: '#ecfdf5',
+                  border: '1px solid #a7f3d0',
+                  borderRadius: '14px',
+                  padding: '36px',
+                  textAlign: 'center',
+                }}
+              >
                 <CheckCircle2 size={36} style={{ color: '#10b981', margin: '0 auto 12px' }} />
-                <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#065f46', margin: '0 0 6px' }}>Application Received!</h3>
-                <p style={{ fontSize: '13.5px', color: '#047857', margin: 0 }}>
-                  Thank you for applying. Our talent team will review your portfolio and reach out via email shortly.
+                <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#065f46', margin: '0 0 6px' }}>
+                  {submittedType === 'internship'
+                    ? 'Internship Application Received!'
+                    : 'Employee Application Received!'}
+                </h3>
+                <p style={{ fontSize: '14px', color: '#047857', margin: '0 0 18px' }}>
+                  Thank you for applying to THENAM Software Solutions. Our team will review your profile and get back to you.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmittedType(null)}
+                  className="quote-btn"
+                >
+                  <span>Submit Another Application</span>
+                </button>
               </div>
             ) : (
               <form
+                key={activeForm}
                 onSubmit={handleApply}
                 style={{
                   background: '#ffffff',
                   border: '1px solid #cbd5e1',
                   borderRadius: '20px',
-                  padding: '38px',
+                  padding: '36px',
                   boxShadow: '0 10px 30px rgba(15, 23, 42, 0.05)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '18px',
                 }}
               >
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', fontWeight: '700', color: '#334155' }}>
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px',
+                      padding: '12px 14px',
+                      borderRadius: '10px',
+                      background: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      color: '#b91c1c',
+                      fontSize: '13.5px',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <AlertCircle size={16} />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
+
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+                    gap: '16px',
+                  }}
+                >
+                  <label style={labelStyle}>
                     Full Name *
-                    <input name="fullName" required placeholder="Your full name" style={{ padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '13px' }} />
+                    <input
+                      name="fullName"
+                      required
+                      placeholder="Your full name"
+                      style={inputStyle}
+                    />
                   </label>
 
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', fontWeight: '700', color: '#334155' }}>
-                    Email Address *
-                    <input name="email" required type="email" placeholder="you@example.com" style={{ padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '13px' }} />
+                  <label style={labelStyle}>
+                    Email *
+                    <input
+                      name="email"
+                      required
+                      type="email"
+                      placeholder="you@example.com"
+                      style={inputStyle}
+                    />
                   </label>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', fontWeight: '700', color: '#334155' }}>
-                    Phone / WhatsApp *
-                    <input name="phone" required placeholder="+91 98765 43210" style={{ padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '13px' }} />
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+                    gap: '16px',
+                  }}
+                >
+                  <label style={labelStyle}>
+                    Mobile / WhatsApp *
+                    <input
+                      name="phone"
+                      required
+                      placeholder="Your mobile or WhatsApp number"
+                      style={inputStyle}
+                    />
                   </label>
 
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', fontWeight: '700', color: '#334155' }}>
-                    Role Applying For *
-                    <input name="role" required value={selectedRole} onChange={(e) => setSelectedRole(e.target.value)} placeholder="e.g. Full Stack Engineer" style={{ padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '13px' }} />
-                  </label>
+                  {activeForm === 'internship' ? (
+                    <label style={labelStyle}>
+                      Internship Domain *
+                      <select name="internshipDomain" required defaultValue="" style={inputStyle}>
+                        <option value="" disabled>
+                          Select internship domain
+                        </option>
+                        {INTERNSHIP_DOMAINS.map((domain) => (
+                          <option key={domain} value={domain}>
+                            {domain}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : (
+                    <label style={labelStyle}>
+                      Position / Department *
+                      <input
+                        name="position"
+                        required
+                        placeholder="e.g. Engineering, Design, Product, Operations"
+                        style={inputStyle}
+                      />
+                    </label>
+                  )}
                 </div>
 
-                <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', fontWeight: '700', color: '#334155' }}>
-                  LinkedIn / GitHub / Portfolio Link *
-                  <input name="portfolio" required placeholder="https://github.com/yourhandle or portfolio" style={{ padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '13px' }} />
+                <label style={labelStyle}>
+                  LinkedIn / GitHub / Portfolio *
+                  <input
+                    name="portfolio"
+                    required
+                    placeholder="https://github.com/yourhandle or LinkedIn / portfolio URL"
+                    style={inputStyle}
+                  />
                 </label>
 
-                <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', fontWeight: '700', color: '#334155' }}>
-                  Brief Note About Yourself &amp; Projects
-                  <textarea name="message" rows={3} placeholder="Tell us about the most interesting thing you have built..." style={{ padding: '11px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '13px', resize: 'vertical' }} />
+                <label style={labelStyle}>
+                  Brief Note
+                  <textarea
+                    name="message"
+                    rows={3}
+                    placeholder={
+                      activeForm === 'internship'
+                        ? 'Share your learning goals, college/project background, and skills...'
+                        : 'Share a brief overview of your experience, skills, and work...'
+                    }
+                    style={{ ...inputStyle, resize: 'vertical' }}
+                  />
                 </label>
 
-                <button type="submit" className="quote-btn" style={{ justifyContent: 'center', padding: '14px', fontSize: '13.5px' }}>
-                  <span>Submit Application</span>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="quote-btn"
+                  style={{ justifyContent: 'center', padding: '14px', fontSize: '14px' }}
+                >
+                  <span>
+                    {submitting
+                      ? 'Submitting...'
+                      : activeForm === 'internship'
+                      ? 'Submit Internship Application'
+                      : 'Submit Employee Application'}
+                  </span>
                   <Send size={15} />
                 </button>
               </form>
             )}
 
-            {/* Dynamic Careers Highlights & Culture from Admin */}
             <DynamicContentBlock
               page="careers"
               eyebrow="LIFE AT THENAM"

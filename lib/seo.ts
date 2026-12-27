@@ -5,7 +5,8 @@ export const DEFAULT_TITLE = 'Software Development Company in Chennai | Thenam'
 export const DEFAULT_DESCRIPTION =
   'Thenam Software Solutions is a software solutions company in Chennai building custom software, web applications, mobile apps, and practical AI systems.'
 export const DEFAULT_OG_IMAGE = '/thenam-logo.png'
-export const VERIFIED_CONTACT_EMAIL = 'hello@thenamsoft.com'
+export const VERIFIED_CONTACT_EMAIL = 'admin@thenamsoftwaresolutions.com'
+export const VERIFIED_CONTACT_PHONE = '+91 97916 56408'
 export const VERIFIED_SOCIAL_LINKS = [
   'https://www.linkedin.com/company/thenam-software-solutions/posts/?feedView=all',
   'https://www.instagram.com/thenam_software_solutions/',
@@ -233,10 +234,13 @@ export function buildOrganizationSchema(origin?: string | null) {
     description: DEFAULT_DESCRIPTION,
     logo: resolveAbsoluteUrl('/thenam-logo.png', base),
     email: VERIFIED_CONTACT_EMAIL,
+    telephone: VERIFIED_CONTACT_PHONE,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: '28, Ponniyamman Koil Street, Alapakkam, Porur',
       addressLocality: 'Chennai',
       addressRegion: 'Tamil Nadu',
+      postalCode: '600116',
       addressCountry: 'IN',
     },
     areaServed: ['Chennai', 'Tamil Nadu', 'India'],

@@ -9,8 +9,6 @@ import CtaBanner from '@/components/CtaBanner'
 import CommunityFeeds from '@/components/CommunityFeeds'
 import AnnouncementBanner from '@/components/AnnouncementBanner'
 import DynamicContentBlock from '@/components/DynamicContentBlock'
-import SeoFaqSection from '@/components/SeoFaqSection'
-import { HOME_FAQS } from '@/lib/seo-faqs'
 import {
   ArrowRight,
   Headphones,
@@ -560,7 +558,7 @@ export default function HomePage() {
                   <div className="trusted-logo-inner">
                     <Image
                       src={item.src}
-                      alt={item.name}
+                      alt={i < CLIENT_MARQUEE_LOGOS.length ? item.name : ''}
                       width={item.width}
                       height={item.height}
                       className="trusted-logo-image"
@@ -583,7 +581,7 @@ export default function HomePage() {
                   <div className="trusted-logo-inner">
                     <Image
                       src={item.src}
-                      alt={item.name}
+                      alt=""
                       width={item.width}
                       height={item.height}
                       className="trusted-logo-image"
@@ -619,11 +617,11 @@ export default function HomePage() {
             </div>
 
             <div className="services-grid-4">
-              {/* Card 1: Web Development -> Swekas Luxe Project */}
+              {/* Card 1: Web Development -> Web Development Service */}
               <Link
-                href="/projects/swekas-luxe"
+                href="/services/web-development"
                 className="service-flip-card"
-                aria-label="Web Development service card - View Swekas Luxe project"
+                aria-label="Web Development service card - Explore Web Development services"
                 style={{ display: 'block', textDecoration: 'none' }}
               >
                 <div className="service-flip-inner">
@@ -766,11 +764,11 @@ export default function HomePage() {
                 </div>
               </Link>
 
-              {/* Card 4: Business Automation -> Business Automation Project */}
+              {/* Card 4: Business Automation -> Business Automation Service */}
               <Link
-                href="/projects/business-automation"
+                href="/services/business-automation"
                 className="service-flip-card"
-                aria-label="Business Automation service card - View Business Automation project"
+                aria-label="Business Automation service card - Explore Business Automation services"
                 style={{ display: 'block', textDecoration: 'none' }}
               >
                 <div className="service-flip-inner">
@@ -1079,18 +1077,6 @@ export default function HomePage() {
             COMMUNITY & SOCIAL FEEDS SECTION (INSTAGRAM, LINKEDIN, YOUTUBE)
             ======================================================== */}
         <CommunityFeeds />
-
-        {/* ========================================================
-            FREQUENTLY ASKED QUESTIONS
-            ======================================================== */}
-        <SeoFaqSection
-          eyebrow="COMMON QUESTIONS"
-          heading="Working with"
-          headingHighlight="Thenam Software Solutions"
-          description="Clear answers on our software development capabilities in Chennai, project timelines, and how to get started."
-          faqs={HOME_FAQS}
-          background="pale"
-        />
 
         {/* ========================================================
             CTA BANNER SECTION ("Have a project in mind?")

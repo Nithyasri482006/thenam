@@ -34,7 +34,7 @@ export interface ServiceLandingConfig {
     highlightsTitle: string
     highlights: string[]
   }
-  capabilities: {
+  capabilities?: {
     eyebrow: string
     titleStart: string
     titleCyan: string
@@ -583,46 +583,6 @@ export const SERVICE_LANDING_PAGES: Record<ServiceLandingSlug, ServiceLandingCon
         'Tamil, Tanglish & English NLP Support',
         'Document AI & Data Extraction Workflows',
         'Predictive Analytics & Decision Tools',
-      ],
-    },
-    capabilities: {
-      eyebrow: 'CAPABILITIES',
-      titleStart: 'Core AI agent',
-      titleCyan: 'solutions',
-      titleLime: 'we engineer.',
-      subtitle:
-        'Focused on dependable customer support automation, knowledge retrieval, and analytics.',
-      items: [
-        {
-          title: 'Conversational AI & Chatbots',
-          description:
-            '24/7 AI assistants deployed across web chat, WhatsApp Business API, and voice workflows to answer FAQs, book appointments, and qualify leads.',
-          points: [
-            'Support for Tamil script, Tanglish, and English',
-            'CRM sync and order status inquiry handling',
-            'Smooth escalation to human support teams',
-          ],
-        },
-        {
-          title: 'Document AI & RAG Pipelines',
-          description:
-            'Retrieval-augmented generation (RAG) and LLM workflows that process business documents, surface accurate answers, and reduce repetitive review.',
-          points: [
-            'Python, FastAPI, LangChain/LlamaIndex pipelines',
-            'Vector database search over approved company knowledge',
-            'Structured extraction and summary outputs',
-          ],
-        },
-        {
-          title: 'Predictive Analytics & Vision AI',
-          description:
-            'Applied machine learning models and domain-specific analytics dashboards designed to assist monitoring and planning decisions.',
-          points: [
-            'Image-based detection workflows (e.g., crop health monitoring)',
-            'Localized sensor and operational telemetry integration',
-            'Actionable summaries and regional-language alerts',
-          ],
-        },
       ],
     },
     audiences: {

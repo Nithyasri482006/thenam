@@ -76,6 +76,8 @@ const DEFAULT_PRODUCTS = [
       'Voice alerts in Tamil and regional Indian languages',
       'Direct market price tracking & harvest logistics sync',
     ],
+    image_url: '/projects/featured-agrismart-hq.png',
+    image_alt: 'AgriSmart AI-powered precision agriculture platform preview',
   },
   {
     id: 'zarabot',
@@ -101,6 +103,8 @@ const DEFAULT_PRODUCTS = [
       'Automated lead qualification and CRM database sync',
       'Instant human handoff when complex escalation is needed',
     ],
+    image_url: '/projects/featured-zarabot-hq.png',
+    image_alt: 'ZaraBot Tamil conversational AI customer support platform preview',
   },
   {
     id: 'commerceflow',
@@ -126,6 +130,8 @@ const DEFAULT_PRODUCTS = [
       'Automated shipping label printing and WhatsApp tracking',
       'Inventory alerts and multi-warehouse support',
     ],
+    image_url: '/projects/featured-ecommerce-hq.png',
+    image_alt: 'Thenam E-Commerce Platform D2C storefront preview',
   },
   {
     id: 'pulse-core',
@@ -151,6 +157,8 @@ const DEFAULT_PRODUCTS = [
       'GST-ready automated invoice generator and payment logging',
       'Encrypted role-based access for managers, staff, and accountants',
     ],
+    image_url: '/projects/featured-bizmgmt-hq.png',
+    image_alt: 'Business Management System operations, CRM and resource cockpit preview',
   },
 ]
 

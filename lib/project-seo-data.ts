@@ -336,28 +336,6 @@ export const PROJECT_SEO_MAP: Record<string, ProjectSeoConfig> = {
         href: '/products/pulse-core',
       },
     ],
-    faqs: [
-      {
-        question: 'What does the Business Automation portfolio project demonstrate?',
-        answer:
-          'It demonstrates shipped SaaS and web application engineering for smart operational automation, custom CRM, and ERP workflows.',
-        linkHref: '/services/business-automation',
-        linkLabel: 'Explore Business Automation Services',
-      },
-      {
-        question: 'How does this project relate to Thenam’s Business Management System?',
-        answer:
-          'Both address centralized CRM, operational dashboards, and automated business workflows — Business Management System showcases the product platform while this case study represents our SaaS/Web App implementation.',
-        linkHref: '/products/pulse-core',
-        linkLabel: 'View Business Management System',
-      },
-      {
-        question: 'Can businesses request custom CRM or workflow automation from Thenam?',
-        answer:
-          'Yes. Visit our Contact page to outline your current manual processes and software tools for a tailored project quote.',
-        linkHref: '/contact',
-        linkLabel: 'Request an automation quote',
-      },
-    ],
+    faqs: [],
   },
 }

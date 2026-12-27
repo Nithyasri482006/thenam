@@ -7,12 +7,10 @@ import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import BookAppointmentButton from '@/components/BookAppointmentButton'
 import JsonLd from '@/components/JsonLd'
-import SeoFaqSection from '@/components/SeoFaqSection'
 import { getProductById, getAllProductsFromDb, type ProductDetailParsed } from '@/lib/db'
 import { PRODUCT_SEO_MAP } from '@/lib/product-seo-data'
 import {
   buildBreadcrumbSchema,
-  buildFaqSchema,
   buildProductSchema,
   createPageMetadata,
   getRequestOrigin,
@@ -333,10 +331,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
       origin
     ),
   ]
-
-  if (seoConfig?.faqs && seoConfig.faqs.length > 0) {
-    jsonLdSchemas.push(buildFaqSchema(seoConfig.faqs))
-  }
 
   return (
     <>
@@ -959,126 +953,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
           </section>
 
           {/* ========================================================
-              TARGET USERS & USE CASES
-              ======================================================== */}
-          {seoConfig?.useCases && seoConfig.useCases.length > 0 && (
-            <section style={{ marginBottom: '64px' }}>
-              <div style={{ marginBottom: '26px' }}>
-                <span
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
-                    color: '#0284c7',
-                    letterSpacing: '0.12em',
-                    display: 'block',
-                    marginBottom: '6px',
-                  }}
-                >
-                  WHO THIS PLATFORM SERVES
-                </span>
-                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                  Practical Use Cases for {product.name}
-                </h2>
-              </div>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                  gap: '20px',
-                }}
-              >
-                {seoConfig.useCases.map((uc, uIdx) => (
-                  <article
-                    key={uc.title}
-                    style={{
-                      background: '#f8fafc',
-                      border: '1px solid #e2e8f0',
-                      borderTop: uIdx % 2 === 0 ? '3px solid #00c9f2' : '3px solid #84cc16',
-                      borderRadius: '16px',
-                      padding: '22px',
-                    }}
-                  >
-                    <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0f172a', margin: '0 0 8px' }}>
-                      {uc.title}
-                    </h3>
-                    <p style={{ fontSize: '14px', lineHeight: 1.65, color: '#475569', margin: 0 }}>
-                      {uc.description}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* ========================================================
-              RELATED SERVICES & SUPPORTING EXAMPLES
-              ======================================================== */}
-          {seoConfig?.relatedLinks && seoConfig.relatedLinks.length > 0 && (
-            <section style={{ marginBottom: '64px' }}>
-              <div style={{ marginBottom: '22px' }}>
-                <span
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
-                    color: '#0284c7',
-                    letterSpacing: '0.12em',
-                    display: 'block',
-                    marginBottom: '6px',
-                  }}
-                >
-                  CONNECTED CAPABILITIES
-                </span>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                  Related Services &amp; Solutions
-                </h2>
-              </div>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-                  gap: '18px',
-                }}
-              >
-                {seoConfig.relatedLinks.map((rel) => (
-                  <Link
-                    key={rel.href}
-                    href={rel.href}
-                    style={{
-                      background: '#ffffff',
-                      border: '1px solid #e2e8f0',
-                      borderRadius: '14px',
-                      padding: '20px',
-                      textDecoration: 'none',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      gap: '10px',
-                      boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
-                    }}
-                  >
-                    <div>
-                      <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>
-                        {rel.label}
-                      </h3>
-                      <p style={{ fontSize: '13.5px', lineHeight: 1.55, color: '#475569', margin: 0 }}>
-                        {rel.description}
-                      </p>
-                    </div>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '13px', fontWeight: 700, color: '#0284c7' }}>
-                      <span>Explore Solution</span>
-                      <ArrowRight size={13} />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* ========================================================
               OTHER PROPRIETARY PLATFORMS
               ======================================================== */}
           {otherProducts.length > 0 && (
@@ -1173,17 +1047,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
           )}
           </div>
         </div>
-
-        {seoConfig?.faqs && seoConfig.faqs.length > 0 && (
-          <SeoFaqSection
-            eyebrow="PRODUCT FAQ"
-            heading={product.name}
-            headingHighlight="Questions"
-            description="Answers based on documented platform capabilities and supported workflows."
-            faqs={seoConfig.faqs}
-            background="pale"
-          />
-        )}
 
         <CtaBanner />
       </main>
