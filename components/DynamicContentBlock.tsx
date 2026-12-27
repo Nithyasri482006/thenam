@@ -228,6 +228,8 @@ export default function DynamicContentBlock({
                 <img
                   src={item.image_url}
                   alt={item.image_alt || item.title}
+                  width={800}
+                  height={450}
                   style={{
                     width: '100%',
                     height: '100%',

@@ -5,9 +5,12 @@ import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import DynamicContentBlock from '@/components/DynamicContentBlock'
 import JsonLd from '@/components/JsonLd'
-import { getPublicServices } from '@/lib/db'
+import SeoFaqSection from '@/components/SeoFaqSection'
+import { getPublicServices } from '@/lib/public-services'
+import { SERVICES_FAQS } from '@/lib/seo-faqs'
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildServicesSchema,
   createPageMetadata,
   getRequestOrigin,
@@ -28,20 +31,29 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Custom Software, Web & Mobile App Services in Chennai | Thenam',
+  title: 'Software Development Services in Chennai | Thenam',
   description:
-    'Custom software development in Chennai, web development, mobile application development, AI agents, business software, and digital transformation services by Thenam.',
+    'Custom software development services in Chennai covering web and app development, AI agents, CRM/ERP software, business automation, and cloud engineering.',
   path: '/services',
   keywords: [
-    'Custom software development in Chennai',
+    'Software development services in Chennai',
+    'Custom software development company in Chennai',
     'Web development company in Chennai',
-    'Mobile application development company in Chennai',
-    'IT services company in Chennai',
-    'Digital transformation services',
+    'Mobile app development company in Chennai',
+    'AI development company in Chennai',
   ],
   image: '/services/services-hero-bg.jpg',
-  imageAlt: 'Custom Software, Web and Mobile App Services in Chennai - Thenam Software Solutions',
+  imageAlt: 'Software development services in Chennai by Thenam Software Solutions',
 })
+
+const SERVICE_RELATED_LINKS: Record<string, { href: string; label: string }> = {
+  'web-development': { href: '/services/web-development', label: 'Web Development Service' },
+  'ai-machine-learning': { href: '/services/ai-agent-development', label: 'AI Agent Development' },
+  'custom-software': { href: '/services/custom-software-development', label: 'Custom Software Service' },
+  'business-automation': { href: '/services/business-automation', label: 'Business Automation Service' },
+  'mobile-apps': { href: '/services/mobile-app-development', label: 'Mobile App Development' },
+  'cloud-devops': { href: '/about', label: 'About Our Engineering' },
+}
 
 const ICON_MAP: Record<
   string,
@@ -73,6 +85,7 @@ export default async function ServicesPage() {
             origin
           ),
           buildServicesSchema(serviceCategories, origin),
+          buildFaqSchema(SERVICES_FAQS),
         ]}
       />
       <Header />
@@ -96,9 +109,12 @@ export default async function ServicesPage() {
                 OUR CAPABILITIES &amp; EXPERTISE
               </span>
               <h1 className="inner-hero-title">
-                Services designed to <span className="accent-cyan">accelerate</span> your{' '}
+                Software development <span className="accent-cyan">services</span> in Chennai for{' '}
                 <span className="accent-lime">business growth.</span>
               </h1>
+              <p className="inner-hero-desc">
+                Explore web and app development, custom AI agents, bespoke business software, workflow automation, mobile apps, and cloud solutions engineered by our team.
+              </p>
               <div className="hero-btn-row" style={{ marginTop: '24px' }}>
                 <Link href="/contact" className="quote-btn">
                   <span>Get a Free Project Quote</span>
@@ -219,6 +235,8 @@ export default async function ServicesPage() {
                             src={service.image_url}
                             alt={service.image_alt || `${service.title} - Thenam Software Solutions`}
                             className="service-card-img"
+                            width={927}
+                            height={536}
                             loading={index < 3 ? 'eager' : 'lazy'}
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           />
@@ -279,10 +297,18 @@ export default async function ServicesPage() {
                       </div>
                     </div>
 
-                    <div className="service-card-foot" style={{ marginTop: '28px', paddingTop: '16px', borderTop: '1px solid #f1f5f9' }}>
-                      <span style={{ fontSize: '12px', fontWeight: '700', color: '#64748b' }}>
-                        Tailored to your roadmap
-                      </span>
+                    <div className="service-card-foot" style={{ marginTop: '28px', paddingTop: '16px', borderTop: '1px solid #f1f5f9', gap: '12px', flexWrap: 'wrap' }}>
+                      <Link
+                        href={SERVICE_RELATED_LINKS[service.id]?.href || '/projects'}
+                        style={{
+                          fontSize: '12.5px',
+                          fontWeight: 700,
+                          color: '#0284c7',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        {SERVICE_RELATED_LINKS[service.id]?.label || 'View Portfolio'} →
+                      </Link>
                       <Link
                         href="/contact"
                         style={{
@@ -414,6 +440,15 @@ export default async function ServicesPage() {
             </div>
           </div>
         </section>
+
+        <SeoFaqSection
+          eyebrow="SERVICE QUESTIONS"
+          heading="Software Services"
+          headingHighlight="FAQ"
+          description="Practical details about our software development services, workflow, and project scoping."
+          faqs={SERVICES_FAQS}
+          background="white"
+        />
 
         <CtaBanner />
       </main>

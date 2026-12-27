@@ -1,30 +1,36 @@
 import type { Metadata } from 'next'
 import ProductsPageClient from '@/components/ProductsPageClient'
 import JsonLd from '@/components/JsonLd'
-import { buildBreadcrumbSchema, createPageMetadata } from '@/lib/seo'
+import { PRODUCTS_FAQS } from '@/lib/seo-faqs'
+import { buildBreadcrumbSchema, buildFaqSchema, createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Business Software & Digital Products | Thenam Software Solutions',
+  title: 'Business Software Products & Platforms | Thenam',
   description:
-    'Explore business software development and digital transformation products by Thenam in Chennai: AgriSmart, Paper Heros, ZaraBot AI, E-Commerce Platform, and CRM/ERP cockpit.',
+    'Explore business software products from Thenam: AgriSmart AgriTech, ZaraBot AI, Business Management CRM/ERP, E-Commerce Platform, and Paper Heros.',
   path: '/products',
   keywords: [
-    'Business software development',
-    'Digital transformation services',
-    'Custom software development in Chennai',
+    'Business software products',
+    'Business software platforms',
+    'CRM and ERP platform',
+    'AI conversational platform',
+    'D2C e-commerce platform',
   ],
   image: '/projects/featured-bizmgmt-hq.png',
-  imageAlt: 'Thenam Software Solutions Proprietary Software Products',
+  imageAlt: 'Thenam Business Management CRM ERP and AI software products showcase',
 })
 
 export default function ProductsPage() {
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Products', path: '/products' },
-        ])}
+        data={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Products', path: '/products' },
+          ]),
+          buildFaqSchema(PRODUCTS_FAQS),
+        ]}
       />
       <ProductsPageClient />
     </>

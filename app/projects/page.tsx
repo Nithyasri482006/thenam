@@ -4,10 +4,13 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import JsonLd from '@/components/JsonLd'
+import SeoFaqSection from '@/components/SeoFaqSection'
 import { ALL_PROJECTS } from '@/lib/projects-data'
 import { getAllProjects } from '@/lib/db'
+import { PROJECTS_FAQS } from '@/lib/seo-faqs'
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   createPageMetadata,
   getRequestOrigin,
 } from '@/lib/seo'
@@ -17,17 +20,18 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Software & Web Development Projects in Chennai | Thenam Portfolio',
+  title: 'Software Development Portfolio & Case Studies | Thenam',
   description:
-    'Explore web development, custom business software, e-commerce, and digital transformation projects delivered by Thenam Software Solutions in Chennai.',
+    'Explore Thenam Software Solutions client projects and case studies: web applications, D2C e-commerce storefronts, web portals, and CRM/ERP systems.',
   path: '/projects',
   keywords: [
-    'Web development company in Chennai',
-    'Custom software development in Chennai',
-    'Software solutions company in Chennai',
+    'Software development portfolio',
+    'Software development case studies',
+    'Client web application projects',
+    'D2C e-commerce portfolio',
   ],
   image: '/projects/swekas-browser-exact.png',
-  imageAlt: 'Thenam Software Solutions Client Projects Portfolio',
+  imageAlt: 'Swekas Luxe web application and e-commerce case study by Thenam',
 })
 
 export default async function ProjectsIndexPage() {
@@ -40,13 +44,16 @@ export default async function ProjectsIndexPage() {
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema(
-          [
-            { name: 'Home', path: '/' },
-            { name: 'Projects', path: '/projects' },
-          ],
-          origin
-        )}
+        data={[
+          buildBreadcrumbSchema(
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Projects', path: '/projects' },
+            ],
+            origin
+          ),
+          buildFaqSchema(PROJECTS_FAQS),
+        ]}
       />
       <Header />
 
@@ -62,12 +69,15 @@ export default async function ProjectsIndexPage() {
             <div className="inner-hero-content">
               <span className="inner-hero-eyebrow">
                 <Sparkles size={13} style={{ display: 'inline', marginRight: '6px' }} />
-                OUR SHIPPED WORK &amp; CASE STUDIES
+                SOFTWARE DEVELOPMENT PORTFOLIO &amp; CASE STUDIES
               </span>
               <h1 className="inner-hero-title">
-                Projects engineered for <span className="accent-cyan">real-world</span>{' '}
-                <span className="accent-lime">digital impact.</span>
+                Software development <span className="accent-cyan">portfolio</span> &amp;{' '}
+                <span className="accent-lime">case studies.</span>
               </h1>
+              <p className="inner-hero-desc">
+                Inspect shipped client builds across D2C e-commerce storefronts, digital booking portals, editorial websites, and custom CRM/ERP software systems.
+              </p>
               <div className="hero-btn-row" style={{ marginTop: '24px' }}>
                 <Link href="/contact" className="quote-btn">
                   <span>Start Your Project</span>
@@ -92,14 +102,18 @@ export default async function ProjectsIndexPage() {
                   <span className="accent-lime-dark">launches.</span>
                 </h2>
               </div>
-              <p className="section-desc-light" style={{ maxWidth: '440px' }}>
-                Review web applications, digital storefronts, and custom business software delivered by our Chennai engineering team. Also explore our{' '}
+              <p className="section-desc-light" style={{ maxWidth: '460px' }}>
+                Review client case studies across web applications, digital storefronts, and custom business software. Explore our{' '}
                 <Link href="/services" style={{ color: '#0284c7', fontWeight: 600 }}>
-                  IT &amp; software services
-                </Link>{' '}
-                and{' '}
+                  engineering services
+                </Link>
+                ,{' '}
                 <Link href="/products" style={{ color: '#0284c7', fontWeight: 600 }}>
-                  proprietary products
+                  software products
+                </Link>
+                , or{' '}
+                <Link href="/contact" style={{ color: '#0284c7', fontWeight: 600 }}>
+                  request a similar build
                 </Link>.
               </p>
             </div>
@@ -120,8 +134,7 @@ export default async function ProjectsIndexPage() {
                     boxShadow: '0 10px 30px rgba(15, 23, 42, 0.05)',
                   }}
                 >
-                  <Link
-                    href={`/projects/${projects[0].slug}`}
+                  <div
                     style={{
                       display: 'block',
                       borderRadius: '16px',
@@ -134,9 +147,11 @@ export default async function ProjectsIndexPage() {
                     <img
                       src={projects[0].mockupImage || projects[0].thumbnail || '/projects/swekas-browser-exact.png'}
                       alt={`${projects[0].titleFirst} ${projects[0].titleSecond} showcase`}
+                      width={446}
+                      height={247}
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
-                  </Link>
+                  </div>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
@@ -183,7 +198,12 @@ export default async function ProjectsIndexPage() {
                     </div>
 
                     <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '6px' }}>
-                      <Link href={`/projects/${projects[0].slug}`} className="quote-btn" style={{ padding: '11px 20px', fontSize: '13.5px' }}>
+                      <Link
+                        href={`/projects/${projects[0].slug}`}
+                        className="quote-btn"
+                        aria-label={`View ${projects[0].titleFirst} ${projects[0].titleSecond} case study`}
+                        style={{ padding: '11px 20px', fontSize: '13.5px' }}
+                      >
                         <span>View Case Study</span>
                         <ArrowRight size={15} />
                       </Link>
@@ -227,6 +247,8 @@ export default async function ProjectsIndexPage() {
                         <img
                           src={p.thumbnail || p.mockupImage || '/projects/swekas-browser-exact.png'}
                           alt={`${p.titleFirst} ${p.titleSecond} showcase`}
+                          width={446}
+                          height={247}
                           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                         />
                       </div>
@@ -296,6 +318,15 @@ export default async function ProjectsIndexPage() {
             )}
           </div>
         </section>
+
+        <SeoFaqSection
+          eyebrow="PORTFOLIO QUESTIONS"
+          heading="Client Projects"
+          headingHighlight="FAQ"
+          description="How our portfolio case studies are structured and how to scope a similar build."
+          faqs={PROJECTS_FAQS}
+          background="pale"
+        />
 
         <CtaBanner />
       </main>

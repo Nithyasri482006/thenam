@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -5,10 +6,13 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import JsonLd from '@/components/JsonLd'
-import { PROJECTS, ALL_PROJECTS } from '@/lib/projects-data'
+import SeoFaqSection from '@/components/SeoFaqSection'
+import { ALL_PROJECTS, type ProjectDetail } from '@/lib/projects-data'
 import { getProjectBySlug, getAllProjects } from '@/lib/db'
+import { PROJECT_SEO_MAP } from '@/lib/project-seo-data'
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildProjectSchema,
   createPageMetadata,
   getRequestOrigin,
@@ -18,6 +22,7 @@ import './project-detail.css'
 import {
   ArrowLeft,
   ArrowRight,
+  CheckCircle2,
   ExternalLink,
   ShoppingBag,
   Calendar,
@@ -33,9 +38,48 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
+const getCachedProject = cache(async (slug: string) => getProjectBySlug(slug))
+
+function resolveProjectSocialImage(project: ProjectDetail): string {
+  if (
+    project.slug === 'business-automation' &&
+    (!project.mockupImage || project.mockupImage === '/projects/thumb-bizmgmt.png')
+  ) {
+    return '/projects/featured-bizmgmt-hq.png'
+  }
+  return project.mockupImage || project.thumbnail || '/projects/swekas-browser-exact.png'
+}
+
+function formatProjectTitle(fullTitle: string, category: string): string {
+  const withCategory = `${fullTitle} — ${category} | Thenam`
+  if (withCategory.length <= 60) return withCategory
+
+  const withCaseStudy = `${fullTitle} Case Study | Thenam`
+  if (withCaseStudy.length <= 60) return withCaseStudy
+
+  return `${fullTitle} | Thenam`
+}
+
+function formatProjectDescription(project: ProjectDetail): string {
+  const subtitle = (project.subtitle || '').trim()
+  const shortDesc = (project.shortDesc || '').trim()
+  if (
+    subtitle &&
+    shortDesc &&
+    subtitle.length < 100 &&
+    !subtitle.toLowerCase().includes(shortDesc.toLowerCase())
+  ) {
+    return truncateSeoText(`${subtitle}. ${shortDesc} Engineered by Thenam Software Solutions in Chennai.`, 158)
+  }
+  return truncateSeoText(
+    `${subtitle || shortDesc} Engineered by Thenam Software Solutions in Chennai.`,
+    158
+  )
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const project = (await getProjectBySlug(slug)) || PROJECTS[slug]
+  const project = await getCachedProject(slug)
 
   if (!project) {
     return createPageMetadata({
@@ -47,13 +91,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const fullTitle = `${project.titleFirst} ${project.titleSecond}`.trim()
+  const isPublished = project.isActive !== false
+  const socialImage = resolveProjectSocialImage(project)
+  const seoConfig = PROJECT_SEO_MAP[project.slug]
+  const keywords =
+    seoConfig?.keywords ||
+    Array.from(
+      new Set(
+        [
+          fullTitle,
+          `${project.category} Project`,
+          project.practice,
+          'Thenam Software Solutions',
+        ].filter(Boolean)
+      )
+    )
 
   return createPageMetadata({
-    title: `${fullTitle} — ${project.category} Project | Thenam Software Solutions`,
-    description: truncateSeoText(project.subtitle || project.shortDesc),
+    title: seoConfig?.metaTitle || formatProjectTitle(fullTitle, project.category),
+    description: seoConfig?.metaDescription || formatProjectDescription(project),
     path: `/projects/${project.slug}`,
-    image: project.mockupImage || project.thumbnail || '/projects/swekas-browser-exact.png',
-    imageAlt: `${fullTitle} case study showcase`,
+    keywords,
+    image: socialImage,
+    imageAlt: seoConfig?.heroImageAlt || `${fullTitle} — ${project.category} case study showcase`,
+    noIndex: !isPublished,
   })
 }
 
@@ -66,7 +127,7 @@ export async function generateStaticParams() {
 
 export default async function ProjectDetailPage({ params }: PageProps) {
   const { slug } = await params
-  const project = await getProjectBySlug(slug) || PROJECTS[slug]
+  const project = await getCachedProject(slug)
 
   if (!project) {
     notFound()
@@ -79,32 +140,37 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   ])
   const relatedProjects = allProjects.filter((p) => p.slug !== slug).slice(0, 4)
   const fullProjectTitle = `${project.titleFirst} ${project.titleSecond}`.trim()
+  const seoConfig = PROJECT_SEO_MAP[project.slug]
+
+  const jsonLdSchemas: Array<Record<string, unknown>> = [
+    buildBreadcrumbSchema(
+      [
+        { name: 'Home', path: '/' },
+        { name: 'Projects', path: '/projects' },
+        { name: fullProjectTitle, path: `/projects/${project.slug}` },
+      ],
+      origin
+    ),
+    buildProjectSchema(
+      {
+        slug: project.slug,
+        title: fullProjectTitle,
+        description: seoConfig?.metaDescription || project.subtitle || project.shortDesc,
+        category: project.category,
+        year: project.year,
+        image: resolveProjectSocialImage(project),
+      },
+      origin
+    ),
+  ]
+
+  if (seoConfig?.faqs && seoConfig.faqs.length > 0) {
+    jsonLdSchemas.push(buildFaqSchema(seoConfig.faqs))
+  }
 
   return (
     <>
-      <JsonLd
-        data={[
-          buildBreadcrumbSchema(
-            [
-              { name: 'Home', path: '/' },
-              { name: 'Projects', path: '/projects' },
-              { name: fullProjectTitle, path: `/projects/${project.slug}` },
-            ],
-            origin
-          ),
-          buildProjectSchema(
-            {
-              slug: project.slug,
-              title: fullProjectTitle,
-              description: project.subtitle || project.shortDesc,
-              category: project.category,
-              year: project.year,
-              image: project.mockupImage || project.thumbnail,
-            },
-            origin
-          ),
-        ]}
-      />
+      <JsonLd data={jsonLdSchemas} />
       <Header />
 
       <main className="p-page-wrapper" style={{ minHeight: '100vh', position: 'relative' }}>
@@ -203,6 +269,19 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     }}
                   >
                     {project.titleSecond}
+                  </span>
+                  <span
+                    style={{
+                      display: 'block',
+                      fontSize: 'clamp(16px, 1.9vw, 20px)',
+                      fontWeight: 700,
+                      letterSpacing: '-0.015em',
+                      color: '#cbd5e1',
+                      marginTop: '10px',
+                      lineHeight: 1.35,
+                    }}
+                  >
+                    {seoConfig?.h1Descriptor || `${project.category} Project`}
                   </span>
                 </h1>
 
@@ -346,7 +425,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   {project.mockupImage?.includes('browser-exact') || (project.slug === 'swekas-luxe' && (!project.mockupImage || project.mockupImage === '/projects/swekas-browser-exact.png')) ? (
                     <img
                       src={project.mockupImage || '/projects/swekas-browser-exact.png'}
-                      alt={`${project.titleFirst} ${project.titleSecond} live website preview at ${project.domain || project.visitUrl}`}
+                      alt={seoConfig?.heroImageAlt || `${fullProjectTitle} showcase`}
+                      width={446}
+                      height={247}
                       style={{ width: '100%', height: 'auto', display: 'block' }}
                     />
                   ) : (
@@ -393,7 +474,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                       <div className="p-browser-screen-viewport" style={{ background: '#0a1d33', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '220px' }}>
                         <img
                           src={project.mockupImage}
-                          alt={`${project.titleFirst} ${project.titleSecond} showcase`}
+                          alt={seoConfig?.heroImageAlt || `${fullProjectTitle} showcase`}
+                          width={499}
+                          height={243}
                           style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'contain' }}
                         />
                       </div>
@@ -421,6 +504,197 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           aria-label="Related projects showcase"
         >
           <div style={{ maxWidth: '1220px', margin: '0 auto', padding: '0 24px' }}>
+            {/* ========================================================
+                PROJECT OVERVIEW & VERIFIED CASE STUDY CONTEXT
+                ======================================================== */}
+            <div
+              style={{
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                borderRadius: '20px',
+                padding: '38px 34px',
+                marginBottom: '64px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+                  gap: '36px',
+                }}
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.14em',
+                      fontWeight: 800,
+                      color: '#0284c7',
+                    }}
+                  >
+                    PROJECT OVERVIEW
+                  </span>
+                  <h2
+                    style={{
+                      fontSize: 'clamp(24px, 2.8vw, 30px)',
+                      fontWeight: 800,
+                      color: '#0f172a',
+                      margin: 0,
+                      letterSpacing: '-0.025em',
+                    }}
+                  >
+                    {seoConfig?.overviewHeading || `${fullProjectTitle} Summary`}
+                  </h2>
+                  {(seoConfig?.overviewParagraphs || [project.subtitle || project.shortDesc]).map((para, idx) => (
+                    <p key={idx} style={{ fontSize: '14.5px', lineHeight: 1.72, color: '#475569', margin: 0 }}>
+                      {para}
+                    </p>
+                  ))}
+
+                  {seoConfig?.intendedUsers && (
+                    <div
+                      style={{
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '12px',
+                        padding: '14px 16px',
+                        marginTop: '4px',
+                      }}
+                    >
+                      <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: '#0f172a', margin: '0 0 4px' }}>
+                        Intended Users &amp; Use Case
+                      </h3>
+                      <p style={{ fontSize: '13.5px', lineHeight: 1.6, color: '#475569', margin: 0 }}>
+                        {seoConfig.intendedUsers}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                  <div
+                    style={{
+                      background: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '16px',
+                      padding: '22px',
+                    }}
+                  >
+                    <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', margin: '0 0 12px' }}>
+                      Documented Deliverables &amp; Focus
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
+                      {(seoConfig?.deliveredScope || [project.shortDesc]).map((item) => (
+                        <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: '#334155' }}>
+                          <CheckCircle2 size={15} style={{ color: '#10b981', flexShrink: 0 }} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid #f1f5f9' }}>
+                      <p style={{ fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#64748b', margin: '0 0 8px' }}>
+                        Verified Practice &amp; Tags
+                      </p>
+                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                        {(seoConfig?.verifiedStack || [project.practice, project.category, project.phase]).map((tag) => (
+                          <span key={tag} className="featured-pill-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                    <Link
+                      href="/contact"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '7px',
+                        fontSize: '13.5px',
+                        fontWeight: 700,
+                        color: '#ffffff',
+                        background: '#0f172a',
+                        padding: '11px 20px',
+                        borderRadius: '10px',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <span>Scope a Similar Project</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                    <Link
+                      href="/projects"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '7px',
+                        fontSize: '13.5px',
+                        fontWeight: 700,
+                        color: '#0284c7',
+                        background: '#e0f2fe',
+                        padding: '11px 18px',
+                        borderRadius: '10px',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <span>All Portfolio Case Studies</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {seoConfig?.relatedLinks && seoConfig.relatedLinks.length > 0 && (
+                <div style={{ marginTop: '34px', paddingTop: '28px', borderTop: '1px solid #e2e8f0' }}>
+                  <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: '0 0 18px' }}>
+                    Related Services &amp; Solutions
+                  </h2>
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                      gap: '16px',
+                    }}
+                  >
+                    {seoConfig.relatedLinks.map((rel) => (
+                      <Link
+                        key={rel.href}
+                        href={rel.href}
+                        style={{
+                          background: '#ffffff',
+                          border: '1px solid #e2e8f0',
+                          borderRadius: '14px',
+                          padding: '18px 20px',
+                          textDecoration: 'none',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                          gap: '8px',
+                        }}
+                      >
+                        <div>
+                          <h3 style={{ fontSize: '15.5px', fontWeight: 800, color: '#0f172a', margin: '0 0 5px' }}>
+                            {rel.title}
+                          </h3>
+                          <p style={{ fontSize: '13px', lineHeight: 1.55, color: '#475569', margin: 0 }}>
+                            {rel.description}
+                          </p>
+                        </div>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12.5px', fontWeight: 700, color: '#0284c7' }}>
+                          <span>Explore</span>
+                          <ArrowRight size={13} />
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
             <div
               className="p-related-header-row"
               style={{
@@ -499,7 +773,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 }}
               >
                 <LayoutGrid size={15} />
-                <span>E-Commerce</span>
+                <span>{project.category}</span>
               </div>
             </div>
 
@@ -546,6 +820,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     <img
                       src={p.thumbnail}
                       alt={`${p.titleFirst} ${p.titleSecond} thumbnail`}
+                      width={198}
+                      height={74}
                       className="p-card-thumb-img"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
@@ -611,6 +887,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        {seoConfig?.faqs && seoConfig.faqs.length > 0 && (
+          <SeoFaqSection
+            eyebrow="PROJECT QUESTIONS"
+            heading={fullProjectTitle}
+            headingHighlight="FAQ"
+            description="Verified details on project scope, deliverables, and related services."
+            faqs={seoConfig.faqs}
+            background="pale"
+          />
+        )}
 
         {/* ========================================================
             CTA BANNER (BLACK / DARK NAVY LIKE HOMEPAGE & SERVICES)

@@ -34,6 +34,8 @@ export default function Footer() {
         alt=""
         aria-hidden="true"
         className="footer-leaf-art"
+        width={188}
+        height={440}
       />
 
       <div className="container footer-main">
@@ -63,6 +65,7 @@ export default function Footer() {
             <li><Link href="/services">Services</Link></li>
             <li><Link href="/products">Products</Link></li>
             <li><Link href="/projects">Projects</Link></li>
+            <li><Link href="/insights">Insights &amp; Guides</Link></li>
             <li><Link href="/about">About Us</Link></li>
             <li><Link href="/careers">Careers</Link></li>
             <li><Link href="/collaboration">Collaboration</Link></li>
@@ -74,11 +77,11 @@ export default function Footer() {
         <div className="footer-col">
           <p className="footer-heading">Our Services</p>
           <ul className="footer-nav">
-            <li><Link href="/services#web-development">Web &amp; App Development</Link></li>
-            <li><Link href="/services#ai-machine-learning">Custom AI Agents</Link></li>
-            <li><Link href="/services#custom-software">Custom Software Development</Link></li>
-            <li><Link href="/services#business-automation">Business Automation</Link></li>
-            <li><Link href="/services#mobile-apps">Mobile App Development</Link></li>
+            <li><Link href="/services/web-development">Web &amp; App Development</Link></li>
+            <li><Link href="/services/ai-agent-development">Custom AI Agents</Link></li>
+            <li><Link href="/services/custom-software-development">Custom Software Development</Link></li>
+            <li><Link href="/services/business-automation">Business Automation</Link></li>
+            <li><Link href="/services/mobile-app-development">Mobile App Development</Link></li>
             <li><Link href="/services#cloud-devops">Cloud &amp; DevOps Solutions</Link></li>
           </ul>
         </div>

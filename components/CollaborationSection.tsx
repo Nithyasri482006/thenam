@@ -139,6 +139,8 @@ export default function CollaborationSection() {
       sector: 'Garment Care & Retail',
       logo: '/partners/tt-dry-cleaning.png',
       alt: 'TT Dry Cleaning logo',
+      width: 512,
+      height: 512,
       darkBackdrop: false,
     },
     {
@@ -147,6 +149,8 @@ export default function CollaborationSection() {
       sector: 'Quality Assurance & Certification',
       logo: '/partners/smsla.jpg',
       alt: 'SMSLA – Testing, Inspection and Training logo',
+      width: 1024,
+      height: 512,
       darkBackdrop: true,
     },
     {
@@ -155,6 +159,8 @@ export default function CollaborationSection() {
       sector: 'Luxury Ayurvedic D2C',
       logo: '/partners/swekas.png',
       alt: 'Swekas logo',
+      width: 300,
+      height: 300,
       darkBackdrop: false,
     },
   ]
@@ -165,6 +171,8 @@ export default function CollaborationSection() {
       name: 'Swekas Luxe',
       domain: 'Luxury & Fashion Retail',
       logo: '/marquee-logos/swekas-luxe.png',
+      logoWidth: 300,
+      logoHeight: 300,
       collaborationNote:
         'Premium luxury fashion e-commerce with seamless shopping.',
       metrics: '3.4x Conversion Increase · Sub-second page loads',
@@ -174,6 +182,8 @@ export default function CollaborationSection() {
       name: 'Pink Fish',
       domain: 'Apparel & Lifestyle Brand',
       logo: '/marquee-logos/pink-fish.png',
+      logoWidth: 887,
+      logoHeight: 641,
       collaborationNote:
         'Mobile-first fashion shopping with real-time updates.',
       metrics: '70% Mobile Traffic Optimization · 99.9% Uptime',
@@ -183,6 +193,8 @@ export default function CollaborationSection() {
       name: 'Magizh Mahal',
       domain: 'Hospitality & Event Venues',
       logo: '/marquee-logos/magizh-mahal.png',
+      logoWidth: 600,
+      logoHeight: 600,
       collaborationNote:
         'Smart event booking with real-time venue availability.',
       metrics: '100% Automated Inquiries · Real-time Calendar Sync',
@@ -192,6 +204,8 @@ export default function CollaborationSection() {
       name: 'Chennai Tales',
       domain: 'Digital Publishing & Media',
       logo: '/marquee-logos/chennai-tales.png',
+      logoWidth: 751,
+      logoHeight: 337,
       collaborationNote:
         'Digital storytelling with bilingual cultural content.',
       metrics: '50K+ Monthly Readers · 100/100 Core Web Vitals',
@@ -502,6 +516,8 @@ export default function CollaborationSection() {
                   <img
                     src="/images/collab-central-leaf.png"
                     alt="THENAM Central Technology and Growth Leaf"
+                    width={162}
+                    height={135}
                     className="collab-central-leaf-img"
                   />
                 </div>
@@ -514,6 +530,8 @@ export default function CollaborationSection() {
                   <img
                     src="/images/collab-central-leaf.png"
                     alt="THENAM Central Technology and Growth Leaf"
+                    width={162}
+                    height={135}
                     className="collab-central-leaf-img"
                   />
                 </div>
@@ -592,6 +610,8 @@ export default function CollaborationSection() {
                   <img
                     src={partner.logo}
                     alt={partner.alt}
+                    width={partner.width}
+                    height={partner.height}
                     className="collab-partner-logo-img"
                   />
                 </div>
@@ -744,9 +764,13 @@ export default function CollaborationSection() {
                       <img
                         src={collab.logo}
                         alt={`${collab.name} logo`}
+                        width={collab.logoWidth}
+                        height={collab.logoHeight}
                         style={{
                           maxHeight: '44px',
                           maxWidth: '100%',
+                          width: 'auto',
+                          height: 'auto',
                           objectFit: 'contain',
                           filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.5))',
                         }}

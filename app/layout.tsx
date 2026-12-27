@@ -11,9 +11,12 @@ import {
   DEFAULT_OG_IMAGE,
   DEFAULT_TITLE,
   SITE_NAME,
+  buildOgImageEntry,
   buildOrganizationSchema,
   buildWebsiteSchema,
   getMetadataBase,
+  getVerifiedEnvOrigin,
+  isPreviewDeployment,
 } from '@/lib/seo'
 
 const inter = Inter({
@@ -31,33 +34,39 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 })
 
 const metadataBase = getMetadataBase()
+const verifiedOrigin = getVerifiedEnvOrigin()
+const preview = isPreviewDeployment()
+const defaultOgImage = buildOgImageEntry(
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  preview ? null : verifiedOrigin
+)
 
 export const metadata: Metadata = {
   ...(metadataBase ? { metadataBase } : {}),
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: preview
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
   openGraph: {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     type: 'website',
     locale: 'en_IN',
     siteName: SITE_NAME,
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        alt: SITE_NAME,
-      },
-    ],
+    images: [defaultOgImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
+    images: [
+      {
+        url: defaultOgImage.url,
+        alt: defaultOgImage.alt,
+      },
+    ],
   },
   icons: {
     icon: [

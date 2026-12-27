@@ -4,15 +4,17 @@ import JsonLd from '@/components/JsonLd'
 import { buildBreadcrumbSchema, createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Contact & Project Quote | Software Development Company in Chennai',
+  title: 'Contact & Project Quote | Thenam Software Solutions',
   description:
-    'Request a custom software development, web development, mobile app, or digital transformation quote from Thenam Software Solutions in Chennai.',
+    'Request a project quote or technical consultation from Thenam Software Solutions in Chennai for custom software, web apps, mobile apps, and AI tools.',
   path: '/contact',
   keywords: [
-    'Software development company in Chennai',
-    'Custom software development in Chennai',
-    'Business software development',
+    'Contact Thenam Software Solutions',
+    'Software project quote Chennai',
+    'Book software consultation Chennai',
   ],
+  image: '/hero-bg.png',
+  imageAlt: 'Contact Thenam Software Solutions in Chennai for a software project quote',
 })
 
 export default function ContactPage() {

@@ -10,15 +10,17 @@ import { Sparkles, ArrowRight } from 'lucide-react'
 import { buildBreadcrumbSchema, createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Collaboration & Digital Transformation Partners | Thenam Chennai',
+  title: 'Technology Partnerships & Alliances | Thenam Chennai',
   description:
-    'Partner with Thenam Software Solutions in Chennai for co-engineered web platforms, AI workflows, startup MVPs, and digital transformation services.',
+    'Collaborate with Thenam Software Solutions in Chennai on co-engineered web platforms, startup MVPs, AI workflows, and digital transformation programs.',
   path: '/collaboration',
   keywords: [
-    'Digital transformation services',
-    'Software solutions company in Chennai',
-    'Software development company in Chennai',
+    'Technology partnerships Chennai',
+    'Co-engineering software partners',
+    'Digital transformation collaborations',
   ],
+  image: '/images/digital-handshake.jpg',
+  imageAlt: 'Thenam Software Solutions technology collaboration and partnership ecosystem',
 })
 
 export default function CollaborationPage() {

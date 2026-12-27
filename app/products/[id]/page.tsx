@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -6,9 +7,12 @@ import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import BookAppointmentButton from '@/components/BookAppointmentButton'
 import JsonLd from '@/components/JsonLd'
-import { getProductById, getAllProductsFromDb } from '@/lib/db'
+import SeoFaqSection from '@/components/SeoFaqSection'
+import { getProductById, getAllProductsFromDb, type ProductDetailParsed } from '@/lib/db'
+import { PRODUCT_SEO_MAP } from '@/lib/product-seo-data'
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildProductSchema,
   createPageMetadata,
   getRequestOrigin,
@@ -36,9 +40,50 @@ interface PageProps {
   params: Promise<{ id: string }>
 }
 
+const getCachedProduct = cache(async (id: string) => getProductById(id))
+
+function resolveProductImage(product: ProductDetailParsed): string {
+  if (product.image_url) return product.image_url
+  const normId = product.id.toLowerCase()
+  if (normId.includes('agri')) return '/projects/featured-agrismart-hq.png'
+  if (normId.includes('zara')) return '/projects/featured-zarabot-hq.png'
+  if (normId.includes('pulse')) return '/projects/featured-bizmgmt-hq.png'
+  if (normId.includes('paper')) {
+    return '/uploads/screenshot-2026-10-31-200749-1793458568283_706d1dfd.png'
+  }
+  return '/projects/featured-ecommerce-hq.png'
+}
+
+function formatProductTitle(name: string, category: string): string {
+  const fullWithCategory = `${name} — ${category} | Thenam`
+  if (fullWithCategory.length <= 60) return fullWithCategory
+
+  const withBrand = `${name} | Thenam Software Solutions`
+  if (withBrand.length <= 60) return withBrand
+
+  return `${name} | Thenam`
+}
+
+function formatProductDescription(tagline?: string | null, description?: string | null): string {
+  const cleanTagline = (tagline || '').trim()
+  const cleanDesc = (description || '').trim()
+  if (cleanTagline && cleanDesc && cleanTagline.length < 100 && !cleanDesc.toLowerCase().startsWith(cleanTagline.toLowerCase())) {
+    return truncateSeoText(`${cleanTagline} ${cleanDesc}`, 158)
+  }
+  return truncateSeoText(cleanTagline || cleanDesc, 158)
+}
+
+function resolveProductImageAlt(product: { name: string; category: string; image_alt?: string | null }): string {
+  const rawAlt = (product.image_alt || '').trim()
+  if (rawAlt && !/^screenshot\b|^img[-_\s]|^media[-_\s]|\.(png|jpe?g|webp|svg)$/i.test(rawAlt)) {
+    return rawAlt
+  }
+  return `${product.name} — ${product.category} by Thenam Software Solutions`
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params
-  const product = await getProductById(id)
+  const product = await getCachedProduct(id)
 
   if (!product) {
     return createPageMetadata({
@@ -49,22 +94,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     })
   }
 
-  const productImage =
-    product.image_url ||
-    (product.id.includes('agri')
-      ? '/projects/featured-agrismart-hq.png'
-      : product.id.includes('zara')
-      ? '/projects/featured-zarabot-hq.png'
-      : product.id.includes('pulse')
-      ? '/projects/featured-bizmgmt-hq.png'
-      : '/projects/featured-ecommerce-hq.png')
+  const seoConfig = PRODUCT_SEO_MAP[product.id]
+  const isPublished = Number(product.is_active) === 1
+  const productImage = resolveProductImage(product)
+  const keywords =
+    seoConfig?.keywords ||
+    Array.from(
+      new Set(
+        [
+          product.name,
+          product.category,
+          ...product.tagsList.slice(0, 3),
+          'Thenam Software Solutions',
+        ].filter(Boolean)
+      )
+    )
 
   return createPageMetadata({
-    title: `${product.name} — ${product.category} | Thenam Software Solutions`,
-    description: truncateSeoText(product.tagline || product.description),
+    title: seoConfig?.metaTitle || formatProductTitle(product.name, product.category),
+    description: seoConfig?.metaDescription || formatProductDescription(product.tagline, product.description),
     path: `/products/${product.id}`,
+    keywords,
     image: productImage,
-    imageAlt: product.image_alt || `${product.name} showcase`,
+    imageAlt: resolveProductImageAlt(product),
+    noIndex: !isPublished,
   })
 }
 
@@ -243,7 +296,7 @@ const PRODUCT_IMPACT_MAP: Record<
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { id } = await params
-  const product = await getProductById(id)
+  const product = await getCachedProduct(id)
 
   if (!product) {
     notFound()
@@ -257,41 +310,37 @@ export default async function ProductDetailPage({ params }: PageProps) {
   ])
   const otherProducts = allProducts.filter((p) => p.id !== product.id).slice(0, 4)
 
-  const productImage =
-    product.image_url ||
-    (product.id.includes('agri')
-      ? '/projects/featured-agrismart-hq.png'
-      : product.id.includes('zara')
-      ? '/projects/featured-zarabot-hq.png'
-      : product.id.includes('pulse')
-      ? '/projects/featured-bizmgmt-hq.png'
-      : '/projects/featured-ecommerce-hq.png')
+  const productImage = resolveProductImage(product)
+  const seoConfig = PRODUCT_SEO_MAP[product.id]
+  const jsonLdSchemas: Array<Record<string, unknown>> = [
+    buildBreadcrumbSchema(
+      [
+        { name: 'Home', path: '/' },
+        { name: 'Products', path: '/products' },
+        { name: product.name, path: `/products/${product.id}` },
+      ],
+      origin
+    ),
+    buildProductSchema(
+      {
+        id: product.id,
+        name: product.name,
+        category: product.category,
+        tagline: product.tagline,
+        description: product.description,
+        image: productImage,
+      },
+      origin
+    ),
+  ]
+
+  if (seoConfig?.faqs && seoConfig.faqs.length > 0) {
+    jsonLdSchemas.push(buildFaqSchema(seoConfig.faqs))
+  }
 
   return (
     <>
-      <JsonLd
-        data={[
-          buildBreadcrumbSchema(
-            [
-              { name: 'Home', path: '/' },
-              { name: 'Products', path: '/products' },
-              { name: product.name, path: `/products/${product.id}` },
-            ],
-            origin
-          ),
-          buildProductSchema(
-            {
-              id: product.id,
-              name: product.name,
-              category: product.category,
-              tagline: product.tagline,
-              description: product.description,
-              image: productImage,
-            },
-            origin
-          ),
-        ]}
-      />
+      <JsonLd data={jsonLdSchemas} />
       <Header />
 
       <main
@@ -453,6 +502,19 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 }}
               >
                 {product.name}
+                <span
+                  style={{
+                    display: 'block',
+                    fontSize: 'clamp(17px, 2vw, 22px)',
+                    fontWeight: 700,
+                    letterSpacing: '-0.015em',
+                    color: '#9ee535',
+                    marginTop: '10px',
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {seoConfig?.h1Subtitle || product.category}
+                </span>
               </h1>
 
               <p
@@ -461,11 +523,25 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   lineHeight: 1.6,
                   color: '#38bdf8',
                   fontWeight: 600,
-                  margin: '0 0 20px',
+                  margin: '0 0 12px',
                 }}
               >
                 {product.tagline}
               </p>
+
+              {seoConfig?.introSummary && (
+                <p
+                  style={{
+                    fontSize: '14.5px',
+                    lineHeight: 1.68,
+                    color: '#cbd5e1',
+                    margin: '0 0 22px',
+                    maxWidth: '560px',
+                  }}
+                >
+                  {seoConfig.introSummary}
+                </p>
+              )}
 
               {/* Tags Row */}
               {product.tagsList.length > 0 && (
@@ -640,7 +716,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 >
                   <img
                     src={productImage}
-                    alt={product.image_alt || `${product.name} platform preview`}
+                    alt={resolveProductImageAlt(product)}
+                    width={499}
+                    height={243}
                     style={{
                       width: '100%',
                       height: 'auto',
@@ -743,7 +821,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </div>
               </div>
 
-              {/* Product-Specific Impact Outcomes (Right Column) */}
+              {/* Features & Capabilities (Right Column) */}
               <div>
                 <span
                   style={{
@@ -756,10 +834,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     marginBottom: '10px',
                   }}
                 >
-                  REAL-WORLD IMPACT
+                  CAPABILITIES &amp; WORKFLOWS
                 </span>
                 <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: '0 0 18px' }}>
-                  How {product.name} creates value.
+                  {seoConfig?.capabilitiesHeading || `Key features of ${product.name}`}
                 </h2>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -797,9 +875,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
                           <ImpactIcon size={15} style={{ color: pIdx % 2 === 0 ? '#0284c7' : '#65a30d' }} />
                         </div>
                         <div>
-                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', marginBottom: point.detail ? '3px' : 0 }}>
+                          <h3 style={{ fontSize: '14.5px', fontWeight: 700, color: '#0f172a', margin: point.detail ? '0 0 3px' : 0 }}>
                             {point.title}
-                          </div>
+                          </h3>
                           {point.detail && (
                             <div style={{ fontSize: '13px', color: '#475569', lineHeight: 1.5 }}>
                               {point.detail}
@@ -812,7 +890,193 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </div>
               </div>
             </div>
+
+            {/* Verified Features & Supported Technologies Strip */}
+            {(product.featuresList.length > 0 || (seoConfig?.integrations && seoConfig.integrations.length > 0)) && (
+              <div
+                style={{
+                  marginTop: '36px',
+                  paddingTop: '32px',
+                  borderTop: '1px solid #e2e8f0',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+                  gap: '28px',
+                }}
+              >
+                {product.featuresList.length > 0 && (
+                  <div>
+                    <h3 style={{ fontSize: '16.5px', fontWeight: 800, color: '#0f172a', margin: '0 0 12px' }}>
+                      Included Platform Features
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
+                      {product.featuresList.map((feat, fIdx) => (
+                        <div key={fIdx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: '#334155' }}>
+                          <CheckCircle2 size={15} style={{ color: '#10b981', flexShrink: 0 }} />
+                          <span>{feat}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {seoConfig?.integrations && seoConfig.integrations.length > 0 && (
+                  <div>
+                    <h3 style={{ fontSize: '16.5px', fontWeight: 800, color: '#0f172a', margin: '0 0 12px' }}>
+                      Supported Workflows &amp; Technologies
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
+                      {seoConfig.integrations.map((item) => (
+                        <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: '#334155' }}>
+                          <CheckCircle2 size={15} style={{ color: '#0284c7', flexShrink: 0 }} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div style={{ marginTop: '18px' }}>
+                      <Link
+                        href="/contact"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '7px',
+                          fontSize: '13.5px',
+                          fontWeight: 700,
+                          color: '#ffffff',
+                          background: '#0f172a',
+                          padding: '10px 18px',
+                          borderRadius: '10px',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <span>Request {product.name} Information</span>
+                        <ArrowRight size={14} />
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </section>
+
+          {/* ========================================================
+              TARGET USERS & USE CASES
+              ======================================================== */}
+          {seoConfig?.useCases && seoConfig.useCases.length > 0 && (
+            <section style={{ marginBottom: '64px' }}>
+              <div style={{ marginBottom: '26px' }}>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    color: '#0284c7',
+                    letterSpacing: '0.12em',
+                    display: 'block',
+                    marginBottom: '6px',
+                  }}
+                >
+                  WHO THIS PLATFORM SERVES
+                </span>
+                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                  Practical Use Cases for {product.name}
+                </h2>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+                  gap: '20px',
+                }}
+              >
+                {seoConfig.useCases.map((uc, uIdx) => (
+                  <article
+                    key={uc.title}
+                    style={{
+                      background: '#f8fafc',
+                      border: '1px solid #e2e8f0',
+                      borderTop: uIdx % 2 === 0 ? '3px solid #00c9f2' : '3px solid #84cc16',
+                      borderRadius: '16px',
+                      padding: '22px',
+                    }}
+                  >
+                    <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0f172a', margin: '0 0 8px' }}>
+                      {uc.title}
+                    </h3>
+                    <p style={{ fontSize: '14px', lineHeight: 1.65, color: '#475569', margin: 0 }}>
+                      {uc.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* ========================================================
+              RELATED SERVICES & SUPPORTING EXAMPLES
+              ======================================================== */}
+          {seoConfig?.relatedLinks && seoConfig.relatedLinks.length > 0 && (
+            <section style={{ marginBottom: '64px' }}>
+              <div style={{ marginBottom: '22px' }}>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    color: '#0284c7',
+                    letterSpacing: '0.12em',
+                    display: 'block',
+                    marginBottom: '6px',
+                  }}
+                >
+                  CONNECTED CAPABILITIES
+                </span>
+                <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                  Related Services &amp; Solutions
+                </h2>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                  gap: '18px',
+                }}
+              >
+                {seoConfig.relatedLinks.map((rel) => (
+                  <Link
+                    key={rel.href}
+                    href={rel.href}
+                    style={{
+                      background: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '14px',
+                      padding: '20px',
+                      textDecoration: 'none',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      gap: '10px',
+                      boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
+                    }}
+                  >
+                    <div>
+                      <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>
+                        {rel.label}
+                      </h3>
+                      <p style={{ fontSize: '13.5px', lineHeight: 1.55, color: '#475569', margin: 0 }}>
+                        {rel.description}
+                      </p>
+                    </div>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '13px', fontWeight: 700, color: '#0284c7' }}>
+                      <span>Explore Solution</span>
+                      <ArrowRight size={13} />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* ========================================================
               OTHER PROPRIETARY PLATFORMS
@@ -832,9 +1096,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   >
                     INNOVATION LAB
                   </span>
-                  <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', margin: '4px 0 0' }}>
+                  <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', margin: '4px 0 0' }}>
                     More Products by THENAM
-                  </h3>
+                  </h2>
                 </div>
                 <Link
                   href="/products"
@@ -861,15 +1125,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 }}
               >
                 {otherProducts.map((p) => {
-                  const pImg =
-                    p.image_url ||
-                    (p.id.includes('agri')
-                      ? '/projects/featured-agrismart-hq.png'
-                      : p.id.includes('zara')
-                      ? '/projects/featured-zarabot-hq.png'
-                      : p.id.includes('pulse')
-                      ? '/projects/featured-bizmgmt-hq.png'
-                      : '/projects/featured-ecommerce-hq.png')
+                  const pImg = resolveProductImage(p)
                   return (
                     <Link
                       key={p.id}
@@ -899,7 +1155,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
                       >
                         <img
                           src={pImg}
-                          alt={p.name}
+                          alt={resolveProductImageAlt(p)}
+                          width={499}
+                          height={243}
                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         />
                       </div>
@@ -915,6 +1173,17 @@ export default async function ProductDetailPage({ params }: PageProps) {
           )}
           </div>
         </div>
+
+        {seoConfig?.faqs && seoConfig.faqs.length > 0 && (
+          <SeoFaqSection
+            eyebrow="PRODUCT FAQ"
+            heading={product.name}
+            headingHighlight="Questions"
+            description="Answers based on documented platform capabilities and supported workflows."
+            faqs={seoConfig.faqs}
+            background="pale"
+          />
+        )}
 
         <CtaBanner />
       </main>

@@ -8,6 +8,8 @@ interface PortfolioCard {
   title: string
   image: string
   alt: string
+  width: number
+  height: number
 }
 
 const CARDS: PortfolioCard[] = [
@@ -16,54 +18,72 @@ const CARDS: PortfolioCard[] = [
     title: 'Founding Lead & Architect',
     image: '/about-portfolio/team-curly-jacket.jpg',
     alt: 'Thenam Founding Lead & Architect',
+    width: 338,
+    height: 343,
   },
   {
     id: 2,
     title: 'Co-Founder & Technology Lead',
     image: '/about-portfolio/team-glasses-chair.jpg',
     alt: 'Thenam Co-Founder & Technology Lead',
+    width: 260,
+    height: 263,
   },
   {
     id: 3,
     title: 'Visual Identity & Tech',
-    image: '/about-portfolio/card-1.png',
+    image: '/about-portfolio/card-1.webp',
     alt: 'Creative Portrait in Dark Hoodie',
+    width: 1024,
+    height: 1024,
   },
   {
     id: 4,
     title: 'Digital Experience Lead',
-    image: '/about-portfolio/card-3.png',
+    image: '/about-portfolio/card-3.webp',
     alt: 'Anime Neon Spotlight Avatar',
+    width: 1024,
+    height: 1024,
   },
   {
     id: 5,
     title: '3D Character & Motion',
-    image: '/about-portfolio/card-2.png',
+    image: '/about-portfolio/card-2.webp',
     alt: '3D Stylized Character Avatar',
+    width: 1024,
+    height: 1024,
   },
   {
     id: 6,
     title: 'Lifestyle & Production',
-    image: '/about-portfolio/card-4.png',
+    image: '/about-portfolio/card-4.webp',
     alt: 'Beach Lifestyle Portrait in Sunglasses',
+    width: 1024,
+    height: 1024,
   },
   {
     id: 7,
     title: 'Mythic Red Dragon',
-    image: '/about-portfolio/card-5.png',
+    image: '/about-portfolio/card-5.webp',
     alt: 'Glowing Red Dragon Creative Artwork',
+    width: 1024,
+    height: 1024,
   },
   {
     id: 8,
     title: 'Creative Strategy & Design',
-    image: '/about-portfolio/card-6.jpg',
+    image: '/about-portfolio/card-6.webp',
     alt: 'Portrait in White Knit Sweater',
+    width: 1024,
+    height: 1024,
   },
   {
     id: 9,
     title: 'Executive & Digital Direction',
-    image: '/about-portfolio/card-7.png',
+    image: '/about-portfolio/card-7.webp',
     alt: 'Executive Character in Hijab and Suit',
+    width: 1024,
+    height: 1024,
   },
 ]
 
@@ -256,6 +276,8 @@ export default function CreativePortfolioCarousel({
                   src={card.image}
                   alt=""
                   aria-hidden="true"
+                  width={card.width}
+                  height={card.height}
                   style={{
                     width: '100%',
                     height: '100%',
@@ -413,6 +435,8 @@ export default function CreativePortfolioCarousel({
                   <img
                     src={card.image}
                     alt={card.alt}
+                    width={card.width}
+                    height={card.height}
                     style={{
                       width: '100%',
                       height: '100%',
