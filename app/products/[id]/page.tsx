@@ -597,20 +597,20 @@ export default async function ProductDetailPage({ params }: PageProps) {
               </div>
             </div>
           </section>
+          </div>
 
           {/* ========================================================
-              DESCRIPTION & FEATURES SPLIT
+              DESCRIPTION & FEATURES SPLIT (FULL-WIDTH LIGHT THEME)
               ======================================================== */}
           <section
             style={{
-              background: '#071224',
-              borderRadius: '20px',
-              border: '1px solid #14284b',
-              padding: '44px 36px',
-              marginBottom: '70px',
-              boxShadow: '0 12px 36px rgba(0,0,0,0.3)',
+              background: '#ffffff',
+              borderTop: '1px solid #e2e8f0',
+              borderBottom: '1px solid #e2e8f0',
+              padding: '72px 0',
             }}
           >
+            <div className="container">
             <div
               style={{
                 display: 'grid',
@@ -625,7 +625,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     fontSize: '11px',
                     fontWeight: 800,
                     textTransform: 'uppercase',
-                    color: '#00c9f2',
+                    color: '#0284c7',
                     letterSpacing: '0.12em',
                     display: 'block',
                     marginBottom: '10px',
@@ -633,14 +633,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 >
                   REAL-WORLD IMPACT
                 </span>
-                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#ffffff', margin: '0 0 18px', lineHeight: 1.25 }}>
+                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: '0 0 18px', lineHeight: 1.25 }}>
                   {PRODUCT_IMPACT_MAP[product.id]?.heading || `Delivering Measurable Impact with ${product.name}.`}
                 </h2>
                 <div
                   style={{
                     fontSize: '14.5px',
                     lineHeight: '1.75',
-                    color: '#94a3b8',
+                    color: '#475569',
                     whiteSpace: 'pre-line',
                   }}
                 >
@@ -655,7 +655,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     fontSize: '11px',
                     fontWeight: 800,
                     textTransform: 'uppercase',
-                    color: '#82e62e',
+                    color: '#16a34a',
                     letterSpacing: '0.12em',
                     display: 'block',
                     marginBottom: '10px',
@@ -663,7 +663,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 >
                   REAL-WORLD IMPACT
                 </span>
-                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#ffffff', margin: '0 0 18px' }}>
+                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', margin: '0 0 18px' }}>
                   How {product.name} creates value.
                 </h2>
 
@@ -680,10 +680,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
                           display: 'flex',
                           alignItems: 'flex-start',
                           gap: '12px',
-                          background: 'rgba(255, 255, 255, 0.03)',
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          background: '#f8fafc',
+                          border: '1px solid #e2e8f0',
                           padding: '14px 16px',
                           borderRadius: '12px',
+                          boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)',
                         }}
                       >
                         <div
@@ -691,22 +692,22 @@ export default async function ProductDetailPage({ params }: PageProps) {
                             width: '30px',
                             height: '30px',
                             borderRadius: '8px',
-                            background: pIdx % 2 === 0 ? 'rgba(0, 201, 242, 0.12)' : 'rgba(130, 230, 46, 0.12)',
-                            border: pIdx % 2 === 0 ? '1px solid rgba(0, 201, 242, 0.25)' : '1px solid rgba(130, 230, 46, 0.25)',
+                            background: pIdx % 2 === 0 ? 'rgba(2, 132, 199, 0.10)' : 'rgba(22, 163, 74, 0.10)',
+                            border: pIdx % 2 === 0 ? '1px solid rgba(2, 132, 199, 0.25)' : '1px solid rgba(22, 163, 74, 0.25)',
                             display: 'grid',
                             placeItems: 'center',
                             flexShrink: 0,
                             marginTop: '1px',
                           }}
                         >
-                          <ImpactIcon size={15} style={{ color: pIdx % 2 === 0 ? '#00c9f2' : '#82e62e' }} />
+                          <ImpactIcon size={15} style={{ color: pIdx % 2 === 0 ? '#0284c7' : '#16a34a' }} />
                         </div>
                         <div>
-                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#ffffff', marginBottom: point.detail ? '3px' : 0 }}>
+                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', marginBottom: point.detail ? '3px' : 0 }}>
                             {point.title}
                           </div>
                           {point.detail && (
-                            <div style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
+                            <div style={{ fontSize: '13px', color: '#475569', lineHeight: 1.5 }}>
                               {point.detail}
                             </div>
                           )}
@@ -717,8 +718,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </div>
               </div>
             </div>
+            </div>
           </section>
 
+          <div className="container" style={{ paddingTop: '70px' }}>
           {/* ========================================================
               OTHER PROPRIETARY PLATFORMS
               ======================================================== */}
